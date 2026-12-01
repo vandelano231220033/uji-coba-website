@@ -184,3 +184,11 @@ footer{background:var(--ft);color:var(--ftx);padding:28px 5vw;margin-top:30px}
 .evc2 .evimg{aspect-ratio:16/9;position:relative}.evb{padding:12px 14px 14px}.evb b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:17px}.evb small{display:block;color:var(--mut);margin:2px 0 6px}.evb .mr{display:inline-flex;gap:4px;align-items:center;color:var(--teal);font-weight:600;font-size:13px}
 .dbx{position:absolute;top:10px;left:10px;background:#fff;color:#141840;border-radius:10px;padding:5px 11px;text-align:center;line-height:1.1;box-shadow:0 2px 6px #0004}.dbx b{display:block;font-size:20px}.dbx small{text-transform:uppercase;font-size:10px;font-weight:700;color:#141840;margin:0}
 .lvb{position:absolute;top:10px;right:10px;background:#12B04F;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+
+/* ===== calendar height, contact map, colour bands ===== */
+.cal{align-items:start}.split.cts{align-items:center}
+.leaflet-container{font-size:13px}.leaflet-popup-content{font:13px/1.45 Montserrat,system-ui,sans-serif;margin:10px 14px}
+:root{--b1:#FFF3CF;--b2:#E6F4FA}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#2a2611;--b2:#14232b}}
+:root[data-theme="dark"]{--b1:#2a2611;--b2:#14232b}
+.band{padding:10px 0 34px}.band.b1{background:var(--b1);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.band.b2{background:var(--b2)}.band .hits{margin-top:30px}
