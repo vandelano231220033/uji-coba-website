@@ -243,7 +243,8 @@ function sc(i){document.getElementById(i).scrollIntoView({behavior:"smooth"})}
 function filt(){const q=document.getElementById("q").value.toLowerCase(),f=document.getElementById("fl").value;
 document.getElementById("res").innerHTML=cards(D.filter(d=>d[1].toLowerCase().includes(q)&&(!f||d[3]==f)))}
 function route(){let h=(location.hash||"#beranda").slice(1),a=document.getElementById("app");if(!KS)ST={q:"",c:"",r:"",kc:"",p:1};if(!KS&&h.startsWith("w-"))ST.r=RG(h.slice(2))||"";
-a.innerHTML=h.startsWith("d-")?det(h.slice(2)):h.startsWith("w-")?rg(h.slice(2)):h=="admin-tambah"||h.startsWith("admin-edit-")?afm(h):(V[h]||V.beranda)();
+const vh=Object.prototype.hasOwnProperty.call(V,h)&&typeof V[h]=="function"?V[h]:V.beranda;
+a.innerHTML=h.startsWith("d-")?det(h.slice(2)):h.startsWith("w-")?rg(h.slice(2)):h=="admin-tambah"||h.startsWith("admin-edit-")?afm(h):vh();
 const l=document.querySelector('nav a[href="#login"],nav a[href="#admin"]');if(l){l.textContent=A?"Admin":"Login";l.setAttribute("href",A?"#admin":"#login")}
 document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+(h.startsWith("w-")?"wilayah":h.startsWith("admin-")?"admin":h)));
 document.getElementById("nv").classList.remove("open");if(!KS)scrollTo(0,0);KS=0;if(h=="kontak")initCm();if(h=="beranda")initCar();if(h=="admin")ial();if(h=="admin-tambah"||h.startsWith("admin-edit-"))initAf(h);if(h.startsWith("d-")){const dd=D.find(x=>x[0]==h.slice(2));if(dd)initDet(dd)}
