@@ -245,7 +245,8 @@ document.getElementById("res").innerHTML=cards(D.filter(d=>d[1].toLowerCase().in
 function route(){let h=(location.hash||"#beranda").slice(1),a=document.getElementById("app");if(!KS)ST={q:"",c:"",r:"",kc:"",p:1};if(!KS&&h.startsWith("w-"))ST.r=RG(h.slice(2))||"";
 const views={beranda:V.beranda,profil:V.profil,layanan:V.layanan,wilayah:V.wilayah,galeri:V.galeri,kontak:V.kontak,admin:V.admin,login:V.login};
 const viewHandler=Object.prototype.hasOwnProperty.call(views,h)?views[h]:V.beranda;
-a.innerHTML=h.startsWith("d-")?det(h.slice(2)):h.startsWith("w-")?rg(h.slice(2)):h=="admin-tambah"||h.startsWith("admin-edit-")?afm(h):viewHandler();
+const safeView=typeof viewHandler==="function"?viewHandler:V.beranda;
+a.innerHTML=h.startsWith("d-")?det(h.slice(2)):h.startsWith("w-")?rg(h.slice(2)):h=="admin-tambah"||h.startsWith("admin-edit-")?afm(h):safeView();
 const l=document.querySelector('nav a[href="#login"],nav a[href="#admin"]');if(l){l.textContent=A?"Admin":"Login";l.setAttribute("href",A?"#admin":"#login")}
 document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+(h.startsWith("w-")?"wilayah":h.startsWith("admin-")?"admin":h)));
 document.getElementById("nv").classList.remove("open");if(!KS)scrollTo(0,0);KS=0;if(h=="kontak")initCm();if(h=="beranda")initCar();if(h=="admin")ial();if(h=="admin-tambah"||h.startsWith("admin-edit-"))initAf(h);if(h.startsWith("d-")){const dd=D.find(x=>x[0]==h.slice(2));if(dd)initDet(dd)}
