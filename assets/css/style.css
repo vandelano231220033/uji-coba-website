@@ -192,3 +192,10 @@ footer{background:var(--ft);color:var(--ftx);padding:28px 5vw;margin-top:30px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#2a2611;--b2:#14232b}}
 :root[data-theme="dark"]{--b1:#2a2611;--b2:#14232b}
 .band{padding:10px 0 34px}.band.b1{background:var(--b1);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.band.b2{background:var(--b2)}.band .hits{margin-top:30px}
+
+/* admin event: tombol aksi sejajar, ikon di tengah */
+.pla .btn.s{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;line-height:1;box-sizing:border-box}
+.pla .btn.s .ic{vertical-align:0;margin:0}
+.pla button.btn.s.x{width:34px;padding:0}
+.rpt{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FDB5152e;color:var(--tx);font:700 11px Montserrat,sans-serif;vertical-align:middle}
+.spe{font-weight:600}
