@@ -99,7 +99,7 @@
 .it-mf b{display:block;font:700 13px/18px 'Plus Jakarta Sans',sans-serif}.it-mf small{display:block;font:500 12px/16px 'Plus Jakarta Sans',sans-serif;color:var(--ivar)}
 .it-pnw{background:none;border:0}
 .it-pn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#8d4b00;color:#fff;font:700 13px 'Plus Jakarta Sans',sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.it-steps{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.it-steps{display:flex;flex-direction:column;gap:6px;margin-top:0}
 .it-steps li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--ilow);font-size:15px}
 .it-steps span{display:flex;align-items:center;gap:10px;min-width:0}
 .it-steps i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ip);color:var(--iop);font:700 12px 'Plus Jakarta Sans',sans-serif;font-style:normal}
@@ -123,9 +123,9 @@
 .it-rx{flex:1;min-width:0}.it-rx span{display:block;font:700 12px/16px 'Plus Jakarta Sans',sans-serif;color:var(--ite)}.it-rx b{display:block;font:700 15px/20px 'Plus Jakarta Sans',sans-serif}.it-rx small{display:block;font-size:13px;line-height:18px;color:var(--ivar)}
 .it-plus{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--ipf);color:var(--ip);cursor:pointer;transition:background .15s,color .15s}
 .it-plus:hover{background:var(--ip);color:var(--iop)}
-.it-sync>b{display:block;font:700 16px/22px 'Plus Jakarta Sans',sans-serif;margin-bottom:10px}
-.it-sync>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.it-sy{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:0;border-radius:8px;background:var(--ilow);color:var(--ion);font:700 13px/18px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.it-sy:hover{background:var(--icont)}.it-sy .it-i{color:var(--ip)}
+
+
+
 /* dialog */
 .it-mo{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,28,48,.55);backdrop-filter:blur(2px)}
 .it-mo[hidden]{display:none}
@@ -171,3 +171,10 @@
 .it-qi:hover{background:var(--icont)}
 .it-qi b{display:block;font:700 15px/20px 'Plus Jakarta Sans',sans-serif}.it-qi small{display:block;font:500 12px/16px 'Plus Jakarta Sans',sans-serif;color:var(--ivar)}
 .it-qm{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--ipf);color:var(--ip)}
+
+/* jarak antara kotak peta (termasuk footer "Buka Maps") dan daftar titik di bawahnya */
+#it-mf{margin-bottom:0}
+#it-st:not(:empty){padding-top:18px}
+/* sembunyikan panah naik-turun pada input Batas Anggaran */
+.it-lim{-moz-appearance:textfield;appearance:textfield}
+.it-lim::-webkit-outer-spin-button,.it-lim::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}

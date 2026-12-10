@@ -87,14 +87,14 @@ a.tile[data-s]:hover,a.tile[data-s]:focus-visible{transform:translateY(-5px);box
 header{padding:12px 5vw;gap:16px}.ctl{gap:10px;margin-left:12px}.ctl button,.ctl select{padding:6px 12px;min-height:38px}
 @media(min-width:701px){nav{gap:26px}}@media(max-width:700px){.ctl{margin-left:auto}}
 header{padding-top:14px;padding-bottom:14px;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}.brand img{height:46px}@media(max-width:480px){.brand img{height:34px}}
-#ld{position:fixed;inset:0;z-index:300;background:var(--bg);color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s}
-#ld.off{opacity:0;visibility:hidden;pointer-events:none}#ld.fast{transition-duration:.15s}#ld img{height:52px;width:auto;max-width:78vw;display:block}
-#ld .bar{width:150px;height:4px;border-radius:4px;background:var(--ln);overflow:hidden}#ld .bar i{display:block;width:40%;height:100%;background:var(--gold);border-radius:4px;animation:ldm 1.1s ease-in-out infinite}
-@keyframes ldm{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+
+
+
 a.tile[data-s]{transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s cubic-bezier(.22,.61,.36,1);will-change:transform}a.tile[data-s]:hover,a.tile[data-s]:focus-visible{transform:translateY(-6px)}
 .btn{cursor:pointer;transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,filter .28s ease}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 16px #0003;filter:brightness(1.07)}.btn:active{transform:none;box-shadow:none}.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#ld .bar i{animation-duration:2.2s}}
-#ld{transition:opacity .3s ease,visibility 0s linear 0s}#ld.off{transition:opacity .85s cubic-bezier(.4,0,.2,1),visibility 0s linear .85s}#ld.off.fast{transition:opacity .35s ease,visibility 0s linear .35s}
+@media(prefers-reduced-motion:reduce){}
+
 #up{display:grid;place-items:center;padding:0;line-height:0}#up svg{width:20px;height:20px;display:block}
 :root{--tsh:0 4px 10px #0003;--tshh:0 12px 22px #0004;--bsh:0 8px 16px #0003}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tsh:0 4px 14px #000a,0 0 0 1px #ffffff26;--tshh:0 14px 28px #000,0 0 0 2px #F9C23C;--bsh:0 0 0 3px #F9C23C88,0 8px 16px #000a}}
@@ -134,7 +134,7 @@ footer{padding:60px max(5vw,24px) 52px;margin-top:64px}.fg{max-width:1200px;gap:
 .ac .dl{width:28px;height:28px;display:grid;place-items:center;padding:0}.ac .dl .ic{width:15px;height:15px}
 a.card{display:block}
 .fct p{margin:0 0 14px}.fct p.tl{margin:0 0 4px}.fct p.fh{margin:0}
-.fl{padding:14px 28px;border-radius:14px}#ld .fl{padding:20px 36px;border-radius:18px}#ld img{height:78px;max-width:80vw}
+.fl{padding:14px 28px;border-radius:14px}
 .cb .ic{width:22px;height:22px}.pla .ic{width:16px;height:16px}.back .ic,.btn .ic{width:18px;height:18px}
 .split.cts{align-items:start}textarea{min-height:120px;resize:vertical}
 .atab{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.atab a{padding:8px 18px;border-radius:999px;border:1px solid var(--ln);font-weight:600;transition:background .2s,transform .2s}.atab a:hover{transform:translateY(-2px)}.atab a.on{background:var(--gold);color:var(--navy);border-color:#b8921f}
@@ -227,3 +227,15 @@ footer{background:var(--ft);color:var(--ftx);padding:28px 5vw;margin-top:30px}
 @media(max-width:640px){.vnv{top:auto;bottom:18px;transform:none}.vnv.vp{left:calc(50% - 56px)}.vnv.vn{right:calc(50% - 56px)}.vlb{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){.vlb{animation:none}.vt .vth,.vt .vpl{transition:none}}
 @media(min-width:641px){.vnv.vp{left:max(64px,calc(50% - 540px))}.vnv.vn{right:max(12px,calc(50% - 540px))}}
+
+/* Transisi antar-halaman (CSS native, tanpa library) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .18s ease-in both}
+::view-transition-new(root){animation:vt-in .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Logo footer: kotak putih lebih lega (kira-kira 4:3) */
+.fbr .fl{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(280px,100%);aspect-ratio:4/3;padding:26px;border-radius:22px}
+.fbr .fl img{width:100%;max-width:100%;height:auto!important}
