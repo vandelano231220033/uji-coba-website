@@ -92,7 +92,7 @@ function render(){
  reorder=false;filt="";day=1;
  return `<div class="it"><section class="it-hero"><div class="it-w"><div class="it-hc"><div class="it-hr"><div><span class="it-badge">${ic("shield",15)}<span>Itinerari Resmi Pariwisata Khatulistiwa</span></span><h1>Rencana Perjalanan Wisata Kalimantan Barat</h1></div><div class="it-acts"><button type="button" class="it-btn" data-a="pdf">${ic("down",18)}<span>Unduh PDF</span></button><button type="button" class="it-btn" data-a="share">${ic("share",18)}<span>Bagikan</span></button><button type="button" class="it-btn pr" data-a="open">${ic("pinplus",18)}<span>+ Destinasi Baru</span></button></div></div><div class="it-ms" id="it-ms"></div><div id="it-pb"></div></div></div></section>
  <section class="it-body"><div class="it-w it-grid"><div class="it-main"><div class="it-tabs" role="tablist" aria-label="Pilih hari" id="it-tabs"></div><div class="it-panel" id="it-tl" role="tabpanel"></div></div>
- <aside class="it-side"><div class="it-wd"><div id="it-mh"></div><div class="it-map"><div id="it-m" aria-label="Peta jalur hari terpilih"></div></div><div id="it-mf"></div><div id="it-st"></div></div><div class="it-wd" id="it-bd"></div><div class="it-wd" id="it-rc"></div><div class="it-wd it-sync"><b>Sinkronisasi Jadwal Wisata</b><div><button type="button" class="it-sy" data-a="gcal">${ic("cal",18)}<span>Google Kalender</span></button><button type="button" class="it-sy" data-a="wa">${ic("send",18)}<span>Kirim WhatsApp</span></button></div></div></aside></div></section>
+ <aside class="it-side"><div class="it-wd"><div id="it-mh"></div><div class="it-map"><div id="it-m" aria-label="Peta jalur hari terpilih"></div></div><div id="it-mf"></div><div id="it-st"></div></div><div class="it-wd" id="it-bd"></div><div class="it-wd" id="it-rc"></div></aside></div></section>
  <div class="it-mo" id="it-mo" hidden><div class="it-dlg" role="dialog" aria-modal="true" aria-labelledby="it-mt"><div class="it-dh"><h3 id="it-mt">Tambah ke Rencana</h3><button type="button" class="it-ib" data-a="close" aria-label="Tutup">${ic("x",20)}</button></div><div class="it-two"><label>Cari destinasi<input id="it-q" type="search" placeholder="Ketik nama atau wilayah" autocomplete="off"></label><label>Kategori<select id="it-qc"><option value="">Semua kategori</option>${CT.map(c=>`<option value="${c}">${c}</option>`).join("")}</select></label></div><ul class="it-ql" id="it-ql"></ul></div></div>
  <div class="it-print" id="it-print"></div></div>`}
 function paint(){
@@ -137,9 +137,7 @@ function onClick(e){
  else if(a=="pdf"){say("Menyiapkan dokumen rencana…");setTimeout(()=>window.print(),350)}
  else if(a=="share"){const x=allIds(p).length?p.n+"\n"+Array.from({length:p.dy},(_,k)=>k+1).map(n=>`Hari ${n}: `+list(p,n).map(z=>byId(z)[1]).join(", ")).join("\n"):p.n,d={title:p.n,text:x,url:location.href};
   if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(x+"\n"+location.href).then(()=>say("Rencana disalin ke clipboard."),()=>say("Salin tautan dari bilah alamat browser."));else say("Salin tautan dari bilah alamat browser.")}
- else if(a=="gcal"){const L2=list(p,day),ds=new Date(Date.now()+864e5*7),z=n=>String(n).padStart(2,"0"),dt=ds.getFullYear()+z(ds.getMonth()+1)+z(ds.getDate()),f=x=>x.replace(":","")+"00",st=L2.length?p.dm[L2[0]].t:"09:00",lm=L2.length?p.dm[L2[L2.length-1]]:null,en=lm?ft(tm(lm.t)+lm.du):"17:00";
-  window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(p.n+" - Hari "+day)+"&details="+encodeURIComponent(dayText(p))+"&dates="+dt+"T"+f(st)+"/"+dt+"T"+f(en),"_blank","noopener")}
- else if(a=="wa"){window.open("https://wa.me/?text="+encodeURIComponent(dayText(p)),"_blank","noopener")}
+
 }
 function onChange(e){const t=e.target,a=t.dataset.a;if(!a)return;const u=cu(),p=plan(),li=t.closest(".it-st"),id=li&&li.dataset.id;
  if(a=="psel"){u.cp=+t.value;day=1;save();paint()}
