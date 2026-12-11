@@ -52,7 +52,7 @@ var SS=window.speechSynthesis;
 function say(text){stop();var n=D.getElementById("a11y-note");if(!SS){if(n)n.textContent=L().nosp;return}
 var u=String(text||"").replace(/\s+/g," ").trim();if(!u)return;var parts=u.match(/[^.!?]+[.!?]*\s*/g)||[u],cur="",out=[];
 parts.forEach(function(p){if((cur+p).length>180&&cur){out.push(cur);cur=p}else cur+=p});if(cur)out.push(cur);
-out.forEach(function(c){var s=new SpeechSynthesisUtterance(c);s.lang=(H.lang=="en")?"en-US":"id-ID";SS.speak(s)})}
+out.forEach(function(c){var s=new SpeechSynthesisUtterance(c);s.lang=(H.lang=="en")?"en-US":(H.lang&&H.lang!="id"?H.lang:"id-ID");SS.speak(s)})}
 function stop(){if(SS)SS.cancel()}
 function openP(o){if(!panel)return;var on=o==null?!panel.classList.contains("open"):o;panel.classList.toggle("open",on);btn.setAttribute("aria-expanded",on?"true":"false");
 if(on){setTimeout(function(){var x=panel.querySelector(".a11y-x");if(x)x.focus()},30)}else btn.focus()}
