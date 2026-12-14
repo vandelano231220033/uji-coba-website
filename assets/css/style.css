@@ -299,3 +299,7 @@ body[data-page="tentang"] .hero h1,body[data-page="tentang"] .hero p,body[data-p
 .msa{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){.msh{flex-wrap:wrap}.msh time{margin-left:22px;padding:0}.msb{padding-left:14px}.mtabs .mall{margin-left:0}}
 .jd select{width:100%}
+
+/* Laporan bulanan & validasi */
+.rpb{margin-top:16px}.rpb .row{align-items:center;gap:10px;font-size:14px;padding:8px 0}.rpb .row small{color:var(--mut)}
+input:user-invalid,textarea:user-invalid{border-color:#c0264b!important;box-shadow:0 0 0 3px #c0264b22}
