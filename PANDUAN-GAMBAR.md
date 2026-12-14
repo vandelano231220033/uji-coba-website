@@ -25,8 +25,11 @@ Foto yang diunggah ke folder Danau Sentarum hanya tampil di Danau Sentarum.
 Folder: `images/wilayah/` dengan nama file = nama wilayah huruf kecil, spasi jadi tanda hubung.
 Contoh: `bengkayang.jpg`, `kapuas-hulu.jpg`, `kayong-utara.jpg`, `ketapang.jpg`, `melawi.jpg`,
 `mempawah.jpg`, `sambas.jpg`, `sanggau.jpg`, `singkawang.jpg`, `sintang.jpg`.
-Wilayah yang belum punya foto (Pontianak, Landak, Sekadau, Kubu Raya) tetap memakai warna bawaan.
-Untuk menambah, cukup unggah file dengan nama wilayahnya, misalnya `landak.jpg`.
+Semua wilayah sudah punya foto. Untuk mengganti, unggah file dengan nama wilayahnya, misalnya `landak.jpg`.
+
+## Background hero Beranda, Tentang, Kontak
+Folder: `images/bg/` berisi `beranda.jpg`, `tentang.jpg`, `kontak.jpg`. Untuk mengganti, timpa file tersebut
+(atau ubah path-nya di bagian "Background hero per halaman" pada `assets/css/style.css`).
 
 ## Foto halaman Tentang
 Folder: `images/tentang/`

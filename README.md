@@ -23,6 +23,7 @@ admin-destinasi.html        Kelola destinasi
 admin-destinasi-form.html   Tambah / edit destinasi      (edit: ?id=)
 admin-event.html            Kelola event
 admin-event-form.html       Tambah / edit event          (edit: ?id=)
+admin-pesan.html            Pesan masuk dari formulir Kontak (Baru / Belum Dibaca / Telah Dibaca; khusus Master)
 404.html                    Halaman tidak ditemukan
 assets/css/style.css        Gaya bersama
 assets/js/app.js            Logika bersama (render, akun, bookmark, rencana, kalender, admin)
@@ -78,3 +79,7 @@ Maksimal 8 kartu per halaman (Yang Sedang Hits, Telusuri, Wilayah, Bookmark, Eve
 
 ## Bahasa
 Bahasa sumber: Indonesia. Terjemahan memakai Google Translate (widget dimuat hanya saat bahasa selain Indonesia dipilih; pilihan disimpan lewat cookie `googtrans`). Pilihan: Indonesia, Inggris, Melayu (Malaysia/Brunei), Thai, Vietnam, Filipino, Khmer, Lao, Myanmar, Mandarin (Singapura). Bendera: paket flag-icons (MIT, dimuat dari jsDelivr).
+
+
+## Pesan dari halaman Kontak
+Pesan disimpan di `localStorage` (kunci `msg`) pada browser yang dipakai, sama seperti data destinasi, event, dan akun. Artinya pesan dari pengunjung hanya muncul di admin pada browser/perangkat yang sama. Untuk menerima pesan dari perangkat pengunjung mana pun diperlukan layanan server (mis. Firebase, Supabase, atau Formspree).
