@@ -83,3 +83,9 @@ Bahasa sumber: Indonesia. Terjemahan memakai Google Translate (widget dimuat han
 
 ## Pesan dari halaman Kontak
 Pesan disimpan di `localStorage` (kunci `msg`) pada browser yang dipakai, sama seperti data destinasi, event, dan akun. Artinya pesan dari pengunjung hanya muncul di admin pada browser/perangkat yang sama. Untuk menerima pesan dari perangkat pengunjung mana pun diperlukan layanan server (mis. Firebase, Supabase, atau Formspree).
+
+## Laporan bulanan Dashboard (PDF)
+Setiap akun admin punya patokan waktu sendiri (disimpan di `localStorage`, kunci `rpt_<username>`). Saat Admin membuka website dan sudah lewat satu bulan dari patokan, laporan PDF dibuat otomatis dan diunduh, lalu disimpan di arsip (maks. 12) pada Dashboard. Patokan pertama dibuat saat admin pertama kali membuka website setelah login. Tombol "Buat laporan sekarang" membuat laporan manual tanpa mengubah jadwal bulanan. PDF dibuat langsung di browser tanpa pustaka luar. Karena situs ini statis, laporan hanya dibuat saat ada admin yang membuka website (tidak ada server yang berjalan sendiri).
+
+## Validasi form
+Aturan isian ada di tabel `FVR` pada `assets/js/app.js` (telepon & harga: angka saja; email, tautan Instagram/Facebook/YouTube, koordinat, jam event, tanggal, nama, username, panjang maksimum).
