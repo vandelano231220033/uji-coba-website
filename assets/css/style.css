@@ -228,13 +228,12 @@ footer{background:var(--ft);color:var(--ftx);padding:28px 5vw;margin-top:30px}
 @media(prefers-reduced-motion:reduce){.vlb{animation:none}.vt .vth,.vt .vpl{transition:none}}
 @media(min-width:641px){.vnv.vp{left:max(64px,calc(50% - 540px))}.vnv.vn{right:max(12px,calc(50% - 540px))}}
 
-/* Transisi antar-halaman (CSS native, tanpa library) */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .5s ease both}
-::view-transition-new(root){animation:vt-in .5s ease both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* Transisi antar-halaman: konten fade out (1 dtk) -> muat -> fade in (1 dtk); header & footer tetap */
+#app.pre{opacity:0}
+#app.in{animation:pgin 1s ease both}
+#app.fo{opacity:0;transition:opacity 1s ease}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#app.in{animation:none}#app.fo{transition:none}}
 
 /* Logo footer: kotak putih lebih lega (kira-kira 4:3) */
 .fbr .fl{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(280px,100%);aspect-ratio:4/3;padding:26px;border-radius:22px}
