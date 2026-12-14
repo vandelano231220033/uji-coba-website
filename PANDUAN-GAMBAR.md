@@ -28,7 +28,7 @@ Contoh: `bengkayang.jpg`, `kapuas-hulu.jpg`, `kayong-utara.jpg`, `ketapang.jpg`,
 Semua wilayah sudah punya foto. Untuk mengganti, unggah file dengan nama wilayahnya, misalnya `landak.jpg`.
 
 ## Background hero Beranda, Tentang, Kontak
-Folder: `images/bg/` berisi `beranda.jpg`, `tentang.jpg`, `kontak.jpg`. Untuk mengganti, timpa file tersebut
+Folder: `images/bg/` berisi `beranda.webp`, `tentang.webp`, `kontak.webp`. Untuk mengganti, timpa file tersebut
 (atau ubah path-nya di bagian "Background hero per halaman" pada `assets/css/style.css`).
 
 ## Foto halaman Tentang

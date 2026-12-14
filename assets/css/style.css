@@ -228,10 +228,10 @@ footer{background:var(--ft);color:var(--ftx);padding:28px 5vw;margin-top:30px}
 @media(prefers-reduced-motion:reduce){.vlb{animation:none}.vt .vth,.vt .vpl{transition:none}}
 @media(min-width:641px){.vnv.vp{left:max(64px,calc(50% - 540px))}.vnv.vn{right:max(12px,calc(50% - 540px))}}
 
-/* Transisi antar-halaman: konten fade out (0,7 dtk) -> muat -> fade in (0,7 dtk); header & footer tetap */
+/* Transisi antar-halaman: konten fade out (0,5 dtk) -> muat -> fade in (0,5 dtk); header & footer tetap */
 #app.pre{opacity:0}
-#app.in{animation:pgin .7s ease both}
-#app.fo{opacity:0;transition:opacity .7s ease}
+#app.in{animation:pgin .5s ease both}
+#app.fo{opacity:0;transition:opacity .5s ease}
 @keyframes pgin{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#app.in{animation:none}#app.fo{transition:none}}
 
@@ -260,12 +260,27 @@ body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 font{vertical-align:inherit}
 
-/* Background hero per halaman */
-body[data-page="beranda"] .hero{background:linear-gradient(120deg,rgba(8,40,52,.74),rgba(8,60,70,.34)),url("../../images/bg/beranda.jpg") center 68%/cover no-repeat}
-body[data-page="tentang"] .hero,body[data-page="kontak"] .hero{min-height:260px}
-body[data-page="tentang"] .hero{background:linear-gradient(120deg,rgba(6,34,30,.62),rgba(8,60,70,.38)),url("../../images/bg/tentang.jpg") center 62%/cover no-repeat}
-body[data-page="kontak"] .hero{background:linear-gradient(120deg,rgba(8,40,52,.66),rgba(8,60,70,.38)),url("../../images/bg/kontak.jpg") center 62%/cover no-repeat}
+/* Background hero per halaman (dibuat tinggi ke bawah; elemen di atasnya ikut diperbesar) */
+body[data-page="beranda"] .hero,body[data-page="tentang"] .hero,body[data-page="kontak"] .hero{background-repeat:no-repeat;background-size:cover}
+body[data-page="beranda"] .hero{min-height:clamp(440px,68vh,640px);background-image:linear-gradient(120deg,rgba(8,40,52,.74),rgba(8,60,70,.34)),url("../../images/bg/beranda.webp");background-position:center,center 68%}
+body[data-page="tentang"] .hero{min-height:clamp(380px,56vh,520px);background-image:linear-gradient(120deg,rgba(6,34,30,.62),rgba(8,60,70,.38)),url("../../images/bg/tentang.webp");background-position:center,center 62%}
+body[data-page="kontak"] .hero{min-height:clamp(400px,58vh,540px);background-image:linear-gradient(120deg,rgba(8,40,52,.66),rgba(8,60,70,.38)),url("../../images/bg/kontak.webp");background-position:center,center 62%}
+body[data-page="beranda"] .hero .in{max-width:1240px;padding:56px 5vw 104px;gap:40px}
+body[data-page="tentang"] .hero .in,body[data-page="kontak"] .hero .in{max-width:1100px;padding:56px 5vw 96px}
+body[data-page="beranda"] .hero h1{font-size:clamp(32px,5.4vw,58px);line-height:1.15}
+body[data-page="beranda"] .hero p{font-size:clamp(16px,1.6vw,19px);line-height:1.7;margin-top:16px}
+body[data-page="tentang"] .hero h1,body[data-page="kontak"] .hero h1{font-size:clamp(32px,5.8vw,60px);line-height:1.15}
+body[data-page="tentang"] .hero p{font-size:clamp(16px,1.7vw,20px);line-height:1.75;margin-top:18px!important}
+body[data-page="kontak"] .cont{gap:22px;margin-top:30px!important;max-width:980px;margin-inline:auto}
+body[data-page="kontak"] .cont .box{padding:30px 22px;font-size:17px;line-height:1.7}
+body[data-page="kontak"] .cont .ic{width:40px;height:40px;margin-bottom:8px}
 body[data-page="tentang"] .hero h1,body[data-page="tentang"] .hero p,body[data-page="kontak"] .hero h1,body[data-page="beranda"] .hero h1,body[data-page="beranda"] .hero p{text-shadow:0 2px 8px #0008}
+@media(max-width:700px){body[data-page="beranda"] .hero .in{padding:40px 5vw 72px;gap:24px}body[data-page="tentang"] .hero .in,body[data-page="kontak"] .hero .in{padding:40px 5vw 64px}}
+
+/* Jadwal buka (form admin) */
+.jd [hidden]{display:none!important}.jrow{display:flex;gap:10px;align-items:center;margin-top:8px}.jrow input,.jr input[type=time]{width:auto;min-width:0}
+.jr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--ln)}.jr b{flex:0 0 74px;font-size:14px}
+.jr .jc{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin:0}.jr .jc input{width:auto}#jB .btn{margin-top:10px}
 
 /* Pesan masuk (admin) */
 .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}
@@ -283,3 +298,4 @@ body[data-page="tentang"] .hero h1,body[data-page="tentang"] .hero p,body[data-p
 .msb{padding:0 14px 14px 36px;border-top:1px solid var(--ln)}.msx{white-space:pre-wrap;word-break:break-word;margin:14px 0}
 .msa{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){.msh{flex-wrap:wrap}.msh time{margin-left:22px;padding:0}.msb{padding-left:14px}.mtabs .mall{margin-left:0}}
+.jd select{width:100%}
