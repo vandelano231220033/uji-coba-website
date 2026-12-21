@@ -303,3 +303,14 @@ body[data-page="tentang"] .hero h1,body[data-page="tentang"] .hero p,body[data-p
 /* Laporan bulanan & validasi */
 .rpb{margin-top:16px}.rpb .row{align-items:center;gap:10px;font-size:14px;padding:8px 0}.rpb .row small{color:var(--mut)}
 input:user-invalid,textarea:user-invalid{border-color:#c0264b!important;box-shadow:0 0 0 3px #c0264b22}
+
+/* Admin Destinasi: 5 x 2 di desktop, 2 kolom di layar kecil (tanpa sisa kolom) */
+#ag.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){#ag.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Pendataan pengunjung */
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:22px}
+.vg .box{display:flex;flex-direction:column;gap:10px;margin:0;max-width:none}
+.vg input,.vg select,.vg textarea{width:100%;min-width:0}
+.vt{overflow-x:auto;margin:12px 0}.vt table{width:100%;border-collapse:collapse;font-size:13px}
+.vt th,.vt td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left}
+.verr{color:#e5675f;font-weight:600}
