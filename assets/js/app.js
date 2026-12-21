@@ -127,7 +127,7 @@ let AS={q:"",c:"",r:"",p:1};
 function mdl(html,ok){const o=document.createElement("div");o.className="mo";o.innerHTML=`<div class="mx" role="alertdialog" aria-modal="true">${html}</div>`;document.body.appendChild(o);const kd=e=>{if(e.key=="Escape")cl()},cl=()=>{o.remove();document.removeEventListener("keydown",kd)};document.addEventListener("keydown",kd);o.onclick=e=>{if(e.target==o)cl()};o.querySelector("#mc").onclick=cl;o.querySelector("#my").onclick=()=>{cl();ok()};o.querySelector("#mc").focus()}
 function dd(id){const d=D.find(x=>x[0]==id);if(!d)return;if(!canD(d)){toast(T("Anda tidak berhak mengelola wilayah ini."));return}mdl(`<h3>${T("Hapus destinasi?")}</h3><p>${T("Anda akan menghapus")} <b>${esc(d[1])}</b>. ${T("Tindakan ini tidak dapat dibatalkan.")}</p><p style="font-size:12px;color:var(--mut)">${T("Foto di folder GitHub tidak ikut terhapus.")}</p><div class="mb"><button class="btn" type="button" id="mc">${T("Batal")}</button><button class="btn x" type="button" id="my"><i class="ic i-trash"></i> ${T("Ya, hapus")}</button></div>`,()=>{D=D.filter(x=>x[0]!=id);sv();ial()})}
 function ial(){const q=document.getElementById("aq"),c=document.getElementById("ac"),rg=document.getElementById("ar"),el=document.getElementById("ag");if(!el)return;q.value=AS.q;c.value=AS.c;rg.value=AS.r;
-const rd=()=>{const s2=AS.q.toLowerCase(),L0=D.filter(d=>canD(d)&&(d[1].toLowerCase().includes(s2)||d[2].toLowerCase().includes(s2))&&(!AS.c||d[3]==AS.c)&&(!AS.r||d[2]==AS.r)),pn2=Math.max(1,Math.ceil(L0.length/PS));AS.p=Math.min(AS.p||1,pn2);const L=L0.slice((AS.p-1)*PS,AS.p*PS),ap=document.getElementById("apg");if(ap)ap.innerHTML=pn2>1?pn(pn2,AS.p).map(x=>x=="…"?`<span class="dd">…</span>`:`<span class="${x==AS.p?"on":""}" role="button" tabindex="0" onclick="apn(${x})">${x}</span>`).join(""):"";
+const rd=()=>{const s2=AS.q.toLowerCase(),L0=D.filter(d=>canD(d)&&(d[1].toLowerCase().includes(s2)||d[2].toLowerCase().includes(s2))&&(!AS.c||d[3]==AS.c)&&(!AS.r||d[2]==AS.r)),pn2=Math.max(1,Math.ceil(L0.length/10));AS.p=Math.min(AS.p||1,pn2);const L=L0.slice((AS.p-1)*10,AS.p*10),ap=document.getElementById("apg");if(ap)ap.innerHTML=pn2>1?pn(pn2,AS.p).map(x=>x=="…"?`<span class="dd">…</span>`:`<span class="${x==AS.p?"on":""}" role="button" tabindex="0" onclick="apn(${x})">${x}</span>`).join(""):"";
 el.innerHTML=L.length?L.map(d=>`<div class="ac" data-id="${esc(d[0])}" style="background:${d[8]?`url('${d[8]}') center/cover`:g(d[4])}"><div class="nm">${esc(d[1])}<small>${esc(d[2])} · ${esc(T(d[3]))}</small></div><a class="ed" href="#admin-edit-${esc(d[0])}"><i class="ic i-edit"></i> Edit</a><button class="dl" type="button" aria-label="Hapus destinasi" onclick="dd('${esc(d[0])}')"><i class="ic i-trash"></i></button></div>`).join(""):`<p class="empty">${T("Belum ada destinasi yang cocok.")}</p>`;
 tl(el);LT.push(Promise.all(L.filter(d=>!d[8]).map(d=>dimg(d[0]).then(x=>{const e=el.querySelector(`.ac[data-id="${d[0]}"]`);if(e&&x.p)e.style.background=`url('${x.p}') center/cover`}))))};
 q.oninput=()=>{AS.q=q.value;AS.p=1;rd()};c.onchange=()=>{AS.c=c.value;AS.p=1;rd()};rg.onchange=()=>{AS.r=rg.value;AS.p=1;rd()};ial.rd=rd;rd()}
@@ -219,7 +219,7 @@ let EV=lsg("evt",[]);const sve=()=>lss("evt",EV);
 function vst(id){const v=lsg("vis",{});v[id]=(v[id]||0)+1;lss("vis",v)}
 const needAdmin=()=>`<div class="wrap sec"><div class="box auth"><h2>Khusus Admin</h2><p>Silakan login sebagai Admin.</p><a class="btn" href="#login">Login</a></div></div>`;
 let MS=lsg("msg",[]),MT="n";const svm=()=>lss("msg",MS),msn=()=>MS.filter(m=>m.s!="r").length;
-const admt=a=>`<div class="atab">${[["admin","Dashboard"],["admin-destinasi","Destinasi"],["admin-event","Event"],...(isM()?[["admin-pesan","Pesan"+(msn()?" ("+msn()+")":"")],["admin-akun","Akun"]]:[])].map(x=>`<a href="#${x[0]}"${x[0]==a?' class="on"':""}>${x[1]}</a>`).join("")}${stf()?`<span class="who">${esc(stf().n)} · ${esc(rlab(stf()))}</span>`:""}</div>`;
+const admt=a=>`<div class="atab">${[["admin","Dashboard"],["admin-destinasi","Destinasi"],["admin-event","Event"],["admin-pengunjung","Pengunjung"],...(isM()?[["admin-pesan","Pesan"+(msn()?" ("+msn()+")":"")],["admin-akun","Akun"]]:[])].map(x=>`<a href="#${x[0]}"${x[0]==a?' class="on"':""}>${x[1]}</a>`).join("")}${stf()?`<span class="who">${esc(stf().n)} · ${esc(rlab(stf()))}</span>`:""}</div>`;
 // ---- calendar
 let CS=null,CLK;
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -461,7 +461,7 @@ function vclose(){const o=document.getElementById("vlb");if(!o)return;o.remove()
 function vkey(e){const o=document.getElementById("vlb");if(!o)return;if(e.key=="Escape"){e.preventDefault();vclose()}else if(e.key=="ArrowLeft"&&VL.list.length>1&&!e.target.matches("video")){vopen(VL.i-1)}else if(e.key=="ArrowRight"&&VL.list.length>1&&!e.target.matches("video")){vopen(VL.i+1)}else if(e.key=="Tab"){const q=[...o.querySelectorAll("button,video,iframe")];if(!q.length)return;const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}}
 Object.assign(TR.en,{"Anda tidak berhak mengelola wilayah ini.":"You are not allowed to manage this region.","Pusat Akun":"Account Center","Akun":"Accounts","+ Tambah Akun":"+ Add Account","Khusus Master":"Master Only","Hapus akun?":"Delete account?","Akun ini tidak akan bisa login lagi.":"This account will no longer be able to log in.","Akun dihapus.":"Account deleted.","Akun disimpan.":"Account saved.","Harus ada minimal satu akun Master.":"There must be at least one Master account.","Password awal":"Default password","Anda":"You","Hapus akun":"Delete account","Hanya mengelola":"Manages only","Akses semua daerah, event, dan akun":"Access to all regions, events, and accounts","Video":"Video","Putar video":"Play video","Tutup":"Close","Video sebelumnya":"Previous video","Video berikutnya":"Next video","Beberapa baris video tidak valid dan dilewati.":"Some video lines were invalid and skipped.","Username atau password Admin salah.":"Incorrect admin username or password."});
 // ===== multi-page navigation helpers =====
-const PGS={beranda:"index.html",tentang:"tentang.html",wilayah:"wilayah.html",kontak:"kontak.html",login:"login.html",daftar:"daftar.html",bookmark:"bookmark.html",rencana:"rencana.html",jelajahi:"jelajahi.html",admin:"admin.html","admin-destinasi":"admin-destinasi.html","admin-event":"admin-event.html","admin-tambah":"admin-destinasi-form.html","admin-event-tambah":"admin-event-form.html","admin-akun":"admin-akun.html","admin-pesan":"admin-pesan.html","admin-akun-tambah":"admin-akun-form.html"};
+const PGS={beranda:"index.html",tentang:"tentang.html",wilayah:"wilayah.html",kontak:"kontak.html",login:"login.html",daftar:"daftar.html",bookmark:"bookmark.html",rencana:"rencana.html",jelajahi:"jelajahi.html",admin:"admin.html","admin-destinasi":"admin-destinasi.html","admin-event":"admin-event.html","admin-pengunjung":"admin-pengunjung.html","admin-tambah":"admin-destinasi-form.html","admin-event-tambah":"admin-event-form.html","admin-akun":"admin-akun.html","admin-pesan":"admin-pesan.html","admin-akun-tambah":"admin-akun-form.html"};
 const U=r2=>{r2=String(r2);if(PGS[r2])return PGS[r2];const m=(a,b)=>r2.startsWith(a)?b+encodeURIComponent(r2.slice(a.length)):null;return m("admin-event-edit-","admin-event-form.html?id=")||m("admin-akun-edit-","admin-akun-form.html?id=")||m("admin-edit-","admin-destinasi-form.html?id=")||m("d-","destinasi.html?id=")||m("e-","event.html?id=")||m("w-","wilayah-detail.html?w=")||m("k-","jelajahi.html?k=")||"index.html"};
 function curRoute(){const pg=document.body.dataset.page||"beranda",q=new URLSearchParams(location.search),id=q.get("id")||"";
 switch(pg){case"destinasi":return"d-"+id;case"event":return"e-"+id;case"wilayah-detail":return"w-"+(q.get("w")||"");case"jelajahi":return q.get("k")?"k-"+q.get("k"):"jelajahi";case"admin-destinasi-form":return id?"admin-edit-"+id:"admin-tambah";case"admin-event-form":return id?"admin-event-edit-"+id:"admin-event-tambah";case"admin-akun-form":return id?"admin-akun-edit-"+id:"admin-akun-tambah";default:return pg}}
@@ -481,7 +481,7 @@ function rt(){const ks=KS;if(!ks)ldShow();else LT=[];let h=curRoute(),a=document
 a.innerHTML=h.startsWith("d-")?det(h.slice(2)):h.startsWith("w-")?rg(h.slice(2)):h.startsWith("k-")?V.jelajahi():h=="admin-tambah"||h.startsWith("admin-edit-")?afm(h):h.startsWith("e-")?evd(h.slice(2)):h=="admin-event-tambah"||h.startsWith("admin-event-edit-")?evf(h):h=="admin-akun-tambah"||h.startsWith("admin-akun-edit-")?akf(h):(V[h]||V.beranda)();
 nv();dec(a);
 {const act=h.startsWith("w-")?"wilayah":h.startsWith("admin")?"admin":h.startsWith("k-")?"jelajahi":h;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.r==act))}
-document.getElementById("nv").classList.remove("open");if(!KS)scrollTo(0,0);KS=0;if(h=="kontak")initCm();if(h=="beranda")LT.push(initCar());if(h=="wilayah")LT.push(iw());if(h=="tentang")LT.push(it());if(h=="bookmark"&&cu())LT.push(ci(a));if(h=="rencana"&&cu())LT.push(ITI.init());if(h=="login")lbl();if(h=="admin-destinasi")ial();if(h=="admin-event")iel();if(h=="admin-akun")iak();if(h=="admin-pesan")ipm();if(h=="admin-akun-tambah"||h.startsWith("admin-akun-edit-"))initAk(h);if(h=="admin-event-tambah"||h.startsWith("admin-event-edit-"))initEf(h);if(h=="beranda")ical();if(h.startsWith("e-"))LT.push(iev(h.slice(2)));if(h.startsWith("d-")&&!ks&&!A)vst(h.slice(2));if(h=="admin-tambah"||h.startsWith("admin-edit-"))initAf(h);if(h.startsWith("d-")){const dd=D.find(x=>x[0]==h.slice(2));if(dd)LT.push(initDet(dd))}
+document.getElementById("nv").classList.remove("open");if(!KS)scrollTo(0,0);KS=0;if(h=="kontak")initCm();if(h=="beranda")LT.push(initCar());if(h=="wilayah")LT.push(iw());if(h=="tentang")LT.push(it());if(h=="bookmark"&&cu())LT.push(ci(a));if(h=="rencana"&&cu())LT.push(ITI.init());if(h=="login")lbl();if(h=="admin-destinasi")ial();if(h=="admin-event")iel();if(h=="admin-pengunjung"&&A)ipg();if(h=="admin-akun")iak();if(h=="admin-pesan")ipm();if(h=="admin-akun-tambah"||h.startsWith("admin-akun-edit-"))initAk(h);if(h=="admin-event-tambah"||h.startsWith("admin-event-edit-"))initEf(h);if(h=="beranda")ical();if(h.startsWith("e-"))LT.push(iev(h.slice(2)));if(h.startsWith("d-")&&!ks&&!A)vst(h.slice(2));if(h=="admin-tambah"||h.startsWith("admin-edit-"))initAf(h);if(h.startsWith("d-")){const dd=D.find(x=>x[0]==h.slice(2));if(dd)LT.push(initDet(dd))}
 const q=document.getElementById("q");if(q){const f=document.getElementById("fl");q.value=ST.q;f.value=ST.c;q.oninput=()=>{ST.q=q.value;ST.p=1;rl()};f.onchange=()=>{ST.c=f.value;ST.p=1;rl()};const k=document.getElementById("kc");if(k){k.value=ST.kc;k.onchange=()=>{ST.kc=k.value;ST.p=1;rl()}}rl()}
 document.querySelectorAll(".tog button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tog button").forEach(x=>x.classList.remove("on"));b.classList.add("on");R=b.dataset.v||"Pengguna";lbl()});tl(document.body);if(!ks)ldDone()}
 document.getElementById("mb").onclick=()=>document.getElementById("nv").classList.toggle("open");
@@ -493,4 +493,65 @@ const up=document.getElementById("up");addEventListener("scroll",()=>up.classLis
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;const hr=a.getAttribute("href")||"";if(hr[0]=="#"&&hr.length>1){e.preventDefault();go(hr.slice(1))}else if(/^[\w-]+\.html(\?|#|$)/.test(hr)){e.preventDefault();go2(hr)}});
 addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
 try{const f=sessionStorage.getItem("flash");if(f){sessionStorage.removeItem("flash");setTimeout(()=>toast(f),900)}}catch(e){}
+/* ===== PENDATAAN PENGUNJUNG =====
+   Alur: CSV/Excel, Google Sheets, atau pesan WA -> antrean ("vsq") -> Approve -> data utama ("vsd").
+   RBAC: Master (super_admin) semua wilayah; admin daerah hanya wilayahnya (canD).
+   Catatan: kontrol akses ini di browser saja; versi produksi wajib divalidasi di server. */
+const VF=["tanggal","id_destinasi","jumlah_dewasa","jumlah_anak","total_pengunjung","foto_rekap_tiket"];
+const vget=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const vput=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Penyimpanan penuh atau tidak tersedia.");return false}};
+const vdest=id=>D.find(d=>d[0]==id),vsame=(a,b)=>a.tanggal==b.tanggal&&a.id_destinasi==b.id_destinasi;
+const vmine=r=>{const d=vdest(r.id_destinasi);return d?canD(d):isM()};
+function vdate(t){t=String(t||"").trim();const m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:t}
+function vcheck(r){const e=[],d=vdest(r.id_destinasi),t=new Date(r.tanggal+"T00:00"),n=[r.jumlah_dewasa,r.jumlah_anak,r.total_pengunjung];
+if(!d)e.push("ID tidak dikenal");else if(!canD(d))e.push("Di luar wilayah Anda");
+if(!/^\d{4}-\d\d-\d\d$/.test(r.tanggal)||isNaN(t)||t.getDate()!=+r.tanggal.slice(8)||t>new Date())e.push("Tanggal tidak valid");
+if(!n.every(x=>/^\d+$/.test(x)))e.push("Jumlah harus angka bulat");else if(+n[0]+ +n[1]!=+n[2])e.push("Total tidak sama dengan dewasa + anak");
+return e}
+/* Pembaca CSV: pemisah koma atau titik koma, mendukung tanda kutip */
+function vcsv(t){t=t.replace(/^\uFEFF/,"");const h=t.split("\n")[0],s=h.split(";").length>h.split(",").length?";":",",R=[[""]];let q=0;
+for(let i=0;i<t.length;i++){const c=t[i],r=R[R.length-1];
+if(c=='"'){if(q&&t[i+1]=='"'){r[r.length-1]+='"';i++}else q=!q}else if(!q&&c==s)r.push("");else if(!q&&c=="\n")R.push([""]);else if(c!="\r")r[r.length-1]+=c}
+const k=R.shift().map(x=>x.trim().toLowerCase().replace(/ /g,"_"));
+if(!VF.slice(0,5).every(f=>k.includes(f)))throw Error("Kolom wajib: "+VF.slice(0,5).join(", "));
+return R.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(VF.map(f=>[f,(r[k.indexOf(f)]||"").trim()])))}
+/* Format WA, satu baris per laporan: LAPOR#id#tanggal#dewasa#anak */
+function vwa(t){return t.split("\n").map(l=>l.match(/LAPOR\s*#(.+)/i)).filter(Boolean).map(m=>{const[i="",g="",d="",a=""]=m[1].split("#").map(x=>x.trim());
+return{id_destinasi:i,tanggal:g,jumlah_dewasa:d,jumlah_anak:a,total_pengunjung:/^\d+$/.test(d)&&/^\d+$/.test(a)?String(+d+ +a):"",foto_rekap_tiket:""}})}
+function vadd(rows,src){const q=vget("vsq"),ok=vget("vsd");let n=0;
+for(const r of rows){r.tanggal=vdate(r.tanggal);if(!vmine(r))continue;
+if(ok.some(x=>vsame(x,r)&&VF.every(f=>x[f]==r[f])))continue;
+const i=q.findIndex(x=>vsame(x,r));r.sumber=src;i<0?q.push(r):q[i]=r;n++}
+if(vput("vsq",q)){toast(n+" laporan masuk antrean, "+(rows.length-n)+" dilewati (sudah ada / di luar wilayah).");vdraw()}}
+async function vfile(f){try{let t;
+if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no(Error("Pembaca Excel gagal dimuat"));document.head.appendChild(s)});
+const w=XLSX.read(await f.arrayBuffer(),{cellDates:true});t=XLSX.utils.sheet_to_csv(w.Sheets[w.SheetNames[0]],{dateNF:"yyyy-mm-dd"})}else t=await f.text();
+vadd(vcsv(t),"Import")}catch(e){toast(e.message)}}
+async function vsync(){const u=document.getElementById("vurl").value.trim();
+if(!u.startsWith("https://docs.google.com/spreadsheets/"))return toast("Isi link CSV Google Sheets yang dipublikasikan.");
+try{localStorage.setItem("vurl",u)}catch(e){}
+try{const r=await fetch(u);if(!r.ok)throw Error("Sheet tidak dapat diakses");vadd(vcsv(await r.text()),"Sheets")}catch(e){toast(e.message)}}
+/* i = indeks antrean, atau -1 untuk semua baris yang valid */
+function vact(i,yes){let q=vget("vsq"),ok=vget("vsd");
+const pick=q.filter((r,n)=>(i<0?vmine(r):n==i&&vmine(r))&&(!yes||!vcheck(r).length));
+if(yes)for(const r of pick){ok=ok.filter(x=>!vsame(x,r));ok.push({...r,oleh:AU})}
+if(yes&&!vput("vsd",ok))return;vput("vsq",q.filter(r=>!pick.includes(r)));vdraw()}
+function vtpl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+VF.join(",")+"\n"+D.filter(canD).map(d=>","+d[0]+",,,,").join("\n")],{type:"text/csv"}));a.download="template-pengunjung.csv";a.click()}
+function vlink(){const t=document.getElementById("vform").value.trim(),id=document.getElementById("vid").value,o=document.getElementById("vout");
+if(!/^https:\/\/docs\.google\.com\/forms\/.*IDDEST/.test(t))return toast("Tempel link isian otomatis Google Form yang memuat IDDEST.");
+try{localStorage.setItem("vform",t)}catch(e){}o.value=t.replace("IDDEST",encodeURIComponent(id));o.select();if(navigator.clipboard)navigator.clipboard.writeText(o.value).then(()=>toast("Link disalin."),()=>{})}
+function vdraw(){const nm=r=>esc((vdest(r.id_destinasi)||[0,r.id_destinasi])[1]),foto=r=>/^https?:\/\//.test(r.foto_rekap_tiket)?`<a href="${esc(r.foto_rekap_tiket)}" target="_blank" rel="noopener">Lihat</a>`:"-";
+const tb=(rows,last)=>rows.length?`<div class="vt"><table><tr><th>Tanggal</th><th>Destinasi</th><th>Dewasa</th><th>Anak</th><th>Total</th><th>Foto</th><th>${last[0]}</th></tr>${rows.map(([r,i])=>`<tr><td>${esc(r.tanggal)}</td><td>${nm(r)}</td><td>${esc(r.jumlah_dewasa)}</td><td>${esc(r.jumlah_anak)}</td><td>${esc(r.total_pengunjung)}</td><td>${foto(r)}</td><td>${last[1](r,i)}</td></tr>`).join("")}</table></div>`:`<p class="empty">Belum ada data.</p>`;
+document.getElementById("vq").innerHTML=tb(vget("vsq").map((r,i)=>[r,i]).filter(x=>vmine(x[0])),["Aksi",(r,i)=>{const e=vcheck(r);return(e.length?`<small class="verr">${e.join(", ")}</small> `:`<button class="btn c" onclick="vact(${i},1)">Approve</button> `)+`<button class="btn x" onclick="vact(${i},0)">Tolak</button>`}]);
+const ok=vget("vsd").filter(vmine).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+document.getElementById("vsum").textContent=ok.reduce((s,r)=>s+ +r.total_pengunjung,0).toLocaleString("id-ID");
+document.getElementById("vd").innerHTML=tb(ok.slice(0,20).map(r=>[r]),["Sumber",r=>esc(r.sumber)])}
+V["admin-pengunjung"]=()=>!A?needAdmin():`<div class="wrap sec">${admt("admin-pengunjung")}<h2>Pendataan Pengunjung</h2>
+<div class="vg"><div class="box"><h3>Import CSV / Excel</h3><input type="file" accept=".csv,.xlsx,.xls" onchange="vfile(this.files[0]);this.value=''"><button class="btn" onclick="vtpl()">Unduh template</button></div>
+<div class="box"><h3>Sinkronisasi Google Sheets</h3><input id="vurl" placeholder="Link CSV yang dipublikasikan"><button class="btn c" onclick="vsync()">Tarik data</button></div>
+<div class="box"><h3>Tempel pesan WA</h3><textarea id="vwat" rows="3" placeholder="LAPOR#id#2026-12-21#30#12"></textarea><button class="btn c" onclick="vadd(vwa(document.getElementById('vwat').value),'WA')">Masukkan ke antrean</button></div>
+<div class="box"><h3>Link form per destinasi</h3><input id="vform" placeholder="Link isian otomatis berisi IDDEST"><select id="vid">${D.filter(canD).map(d=>`<option value="${esc(d[0])}">${esc(d[1])} (${esc(d[0])})</option>`).join("")}</select><button class="btn" onclick="vlink()">Buat dan salin link</button><input id="vout" readonly aria-label="Link hasil"></div></div>
+<h3>Antrean verifikasi</h3><button class="btn c" onclick="vact(-1,1)">Approve semua yang valid</button><div id="vq"></div>
+<h3>Data tersetujui: <span id="vsum">0</span> pengunjung</h3><p class="note">Menampilkan 20 laporan terbaru.</p><div id="vd"></div></div>`;
+function ipg(){for(const k of["vurl","vform"])try{document.getElementById(k).value=localStorage.getItem(k)||""}catch(e){}vdraw()}
 if(location.hash.length>1&&curRoute()=="beranda"&&U(location.hash.slice(1))!="index.html")location.replace(U(location.hash.slice(1)));else route();fvInit();setTimeout(rck,1500);
