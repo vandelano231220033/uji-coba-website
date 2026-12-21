@@ -395,6 +395,17 @@ const ctK=Object.keys(d.ctm).sort((a,b)=>d.ctm[b]-d.ctm[a]);sec("Destinasi per K
 let rgK=Object.keys(d.rgm).sort((a,b)=>d.rgm[b]-d.rgm[a]),oth=rgK.slice(5);rgK=rgK.slice(0,5);const rv=(m,ks)=>m?ks.reduce((a,c)=>a+(m[c]||0),0):null,rgR=rgK.map(c=>[c,d.rgm[c]]);if(oth.length)rgR.push(["Lainnya",rv(d.rgm,oth)]);
 const rgS=[0,1,2].map(i=>{const m=i==0?d.rgm:((i==1?sM:sY)||{}).rg;return rgR.map(r=>r[0]=="Lainnya"?rv(m,oth):m?(m[r[0]]||0):null)});sec("Destinasi per Wilayah",rgR,null,"Perbandingan per Wilayah",rgR.map(r=>r[0]),rgS);
 const wR=[["Harga tercantum",d.wp],["Belum tercantum",d.np]].filter(x=>x[1]);sec("Kelengkapan Harga",wR,null,"Perbandingan Kelengkapan Harga",["Harga tercantum","Belum tercantum"],[0,1,2].map(i=>{const s2=i==0?cs:i==1?sM:sY;return s2?[s2.wp,s2.np]:[null,null]}));
+{/* Data pengunjung tersetujui: 30 hari terakhir vs 30 hari sebelumnya dan periode sama tahun lalu */
+const iso=t=>{const x=new Date(t);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},
+all=vget("vsd").filter(vmine),win=(a,b,yr)=>{const f=o=>{const x=new Date(now);x.setFullYear(x.getFullYear()-yr);x.setDate(x.getDate()-o);return iso(x)};return all.filter(r=>r.tanggal>=f(a)&&r.tanggal<=f(b))},
+sum=(L,k)=>L.reduce((t,r)=>t+ +r[k],0),cur=win(29,0,0),tot=sum(cur,"total_pengunjung"),g={};
+cur.forEach(r=>{const x=g[r.id_destinasi]||(g[r.id_destinasi]=[0,0,0,0]);x[0]++;x[1]+=+r.jumlah_dewasa;x[2]+=+r.jumlah_anak;x[3]+=+r.total_pengunjung});
+const X=[M,M+250,M+320,M+390,M+460],row=(v,b)=>{need(16);v.forEach((t,i)=>{let l=String(t);if(!i)while(pd.tw(l,8,b)>235)l=l.slice(0,-2);pd.text(X[i],y+11,l,8,b,NV)});pd.line(M,y+16,W-M,y+16,[.9,.9,.9],.5);y+=16};
+need(90);pd.text(M,y+14,"Data Pengunjung (30 hari terakhir)",12,1,NV);y+=30;
+pd.text(M,y,"Total "+tot+" pengunjung: "+sum(cur,"jumlah_dewasa")+" dewasa, "+sum(cur,"jumlah_anak")+" anak.",9,0,NV);y+=13;
+pd.text(M,y,"30 hari sebelumnya: "+dp(tot,sum(win(59,30,0),"total_pengunjung")||null)+"  |  Periode sama tahun lalu: "+dp(tot,sum(win(29,0,1),"total_pengunjung")||null),8,0,GR);y+=8;
+if(cur.length){row(["Destinasi","Laporan","Dewasa","Anak","Total"],1);Object.entries(g).sort((a,b)=>b[1][3]-a[1][3]).forEach(([id,v])=>row([nmOf(id),...v],0))}
+else{pd.text(M,y+12,"Belum ada data pengunjung yang disetujui pada periode ini.",8,0,GR);y+=20}}
 const n=pd.pages().length;for(let i=0;i<n;i++){pd.pg(i);pd.line(M,PH-36,W-M,PH-36,[.85,.85,.85]);pd.text(M,PH-24,"Laporan dibuat oleh website Disporapar Kalbar – "+rfd(now),7,0,GR);pd.text(W-M,PH-24,"Halaman "+(i+1)+" / "+n,7,0,GR,"r")}
 const ttl="Laporan Dashboard "+rfd(now,{month:"long",year:"numeric"}),bin=pd.out(ttl),nm="Laporan-Dashboard-Disporapar-"+new Date(now).toISOString().slice(0,10)+".pdf";
 const ar=lsg("rpa_"+AU,[]);ar.unshift({t:now,f:from,a:auto?1:0,n:nm,b:btoa(bin)});ar.splice(12);lss("rpa_"+AU,ar);
@@ -540,18 +551,21 @@ function vtpl(){const a=document.createElement("a");a.href=URL.createObjectURL(n
 function vlink(){const t=document.getElementById("vform").value.trim(),id=document.getElementById("vid").value,o=document.getElementById("vout");
 if(!/^https:\/\/docs\.google\.com\/forms\/.*IDDEST/.test(t))return toast("Tempel link isian otomatis Google Form yang memuat IDDEST.");
 try{localStorage.setItem("vform",t)}catch(e){}o.value=t.replace("IDDEST",encodeURIComponent(id));o.select();if(navigator.clipboard)navigator.clipboard.writeText(o.value).then(()=>toast("Link disalin."),()=>{})}
+/* Daftar panjang memudar di bawah; hilang saat sudah sampai akhir */
+function vfade(e){e.classList.toggle("more",e.scrollHeight-e.scrollTop-e.clientHeight>2)}
+function vbad(){vput("vsq",vget("vsq").filter(r=>!(vmine(r)&&vcheck(r).length)));vdraw()}
 function vdraw(){const nm=r=>esc((vdest(r.id_destinasi)||[0,r.id_destinasi])[1]),foto=r=>/^https?:\/\//.test(r.foto_rekap_tiket)?`<a href="${esc(r.foto_rekap_tiket)}" target="_blank" rel="noopener">Lihat</a>`:"-";
-const tb=(rows,last)=>rows.length?`<div class="vt"><table><tr><th>Tanggal</th><th>Destinasi</th><th>Dewasa</th><th>Anak</th><th>Total</th><th>Foto</th><th>${last[0]}</th></tr>${rows.map(([r,i])=>`<tr><td>${esc(r.tanggal)}</td><td>${nm(r)}</td><td>${esc(r.jumlah_dewasa)}</td><td>${esc(r.jumlah_anak)}</td><td>${esc(r.total_pengunjung)}</td><td>${foto(r)}</td><td>${last[1](r,i)}</td></tr>`).join("")}</table></div>`:`<p class="empty">Belum ada data.</p>`;
+const tb=(rows,last)=>rows.length?`<div class="vtb" onscroll="vfade(this)"><table><tr><th>Tanggal</th><th>Destinasi</th><th>Dewasa</th><th>Anak</th><th>Total</th><th>Foto</th><th>${last[0]}</th></tr>${rows.map(([r,i])=>`<tr><td>${esc(r.tanggal)}</td><td>${nm(r)}</td><td>${esc(r.jumlah_dewasa)}</td><td>${esc(r.jumlah_anak)}</td><td>${esc(r.total_pengunjung)}</td><td>${foto(r)}</td><td>${last[1](r,i)}</td></tr>`).join("")}</table></div>`:`<p class="empty">Belum ada data.</p>`;
 document.getElementById("vq").innerHTML=tb(vget("vsq").map((r,i)=>[r,i]).filter(x=>vmine(x[0])),["Aksi",(r,i)=>{const e=vcheck(r);return(e.length?`<small class="verr">${e.join(", ")}</small> `:`<button class="btn c" onclick="vact(${i},1)">Approve</button> `)+`<button class="btn x" onclick="vact(${i},0)">Tolak</button>`}]);
 const ok=vget("vsd").filter(vmine).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
 document.getElementById("vsum").textContent=ok.reduce((s,r)=>s+ +r.total_pengunjung,0).toLocaleString("id-ID");
-document.getElementById("vd").innerHTML=tb(ok.slice(0,20).map(r=>[r]),["Sumber",r=>esc(r.sumber)])}
+document.getElementById("vd").innerHTML=tb(ok.map(r=>[r]),["Sumber",r=>esc(r.sumber)]);document.querySelectorAll(".vtb").forEach(vfade)}
 V["admin-pengunjung"]=()=>!A?needAdmin():`<div class="wrap sec">${admt("admin-pengunjung")}<h2>Pendataan Pengunjung</h2>
 <div class="vg"><div class="box"><h3>Import CSV / Excel</h3><input type="file" accept=".csv,.xlsx,.xls" onchange="vfile(this.files[0]);this.value=''"><button class="btn" onclick="vtpl()">Unduh template</button></div>
 <div class="box"><h3>Sinkronisasi Google Sheets</h3><input id="vurl" placeholder="Link CSV yang dipublikasikan"><button class="btn c" onclick="vsync()">Tarik data</button></div>
 <div class="box"><h3>Tempel pesan WA</h3><textarea id="vwat" rows="3" placeholder="LAPOR#id#2026-12-21#30#12"></textarea><button class="btn c" onclick="vadd(vwa(document.getElementById('vwat').value),'WA')">Masukkan ke antrean</button></div>
 <div class="box"><h3>Link form per destinasi</h3><input id="vform" placeholder="Link isian otomatis berisi IDDEST"><select id="vid">${D.filter(canD).map(d=>`<option value="${esc(d[0])}">${esc(d[1])} (${esc(d[0])})</option>`).join("")}</select><button class="btn" onclick="vlink()">Buat dan salin link</button><input id="vout" readonly aria-label="Link hasil"></div></div>
-<h3>Antrean verifikasi</h3><button class="btn c" onclick="vact(-1,1)">Approve semua yang valid</button><div id="vq"></div>
-<h3>Data tersetujui: <span id="vsum">0</span> pengunjung</h3><p class="note">Menampilkan 20 laporan terbaru.</p><div id="vd"></div></div>`;
+<h3>Antrean verifikasi</h3><button class="btn c" onclick="vact(-1,1)">Approve semua yang valid</button> <button class="btn x" onclick="vbad()">Tolak semua yang tidak valid</button><div id="vq"></div>
+<h3>Data tersetujui: <span id="vsum">0</span> pengunjung</h3><div id="vd"></div></div>`;
 function ipg(){for(const k of["vurl","vform"])try{document.getElementById(k).value=localStorage.getItem(k)||""}catch(e){}vdraw()}
 if(location.hash.length>1&&curRoute()=="beranda"&&U(location.hash.slice(1))!="index.html")location.replace(U(location.hash.slice(1)));else route();fvInit();setTimeout(rck,1500);
