@@ -368,7 +368,7 @@ y=134;[["Periode",rfd(from)+" – "+rfd(now)],["Cakupan",isM()?"Seluruh wilayah 
 const dl=(a,b)=>pv?(a-b>0?"+":"")+(a-b)+" dari laporan sebelumnya":"";const cards=[["Destinasi",d.nd,pv&&dl(d.nd,pv.nd)],["Event",d.ne,pv&&dl(d.ne,pv.ne)],["Event mendatang",d.nu,pv&&dl(d.nu,pv.nu)],["Total kunjungan halaman destinasi",d.vt,pv&&dl(d.vt,pv.vt)],...(d.us!=null?[["Pengguna terdaftar",d.us,pv&&pv.us!=null?dl(d.us,pv.us):""]]:[])],cw=(CW-24)/3;
 cards.forEach((c,i)=>{const cx=M+(i%3)*(cw+12),cy=y+Math.floor(i/3)*68;pd.rect(cx,cy,cw,58,[.97,.96,.92]);pd.rect(cx,cy,3,58,GD);pd.text(cx+11,cy+17,c[0],7.5,0,GR);pd.text(cx+11,cy+39,String(c[1]),19,1,NV);if(c[2])pd.text(cx+11,cy+52,c[2],6.5,0,TL)});y+=Math.ceil(cards.length/3)*68+8;
 // chart + legenda
-const chart=(x,y0,w,h,cats,ser)=>{const vals=ser.flat().filter(v=>v!=null),mx=Math.max(...vals,1),stp=Math.max(1,Math.ceil(mx/4)),top=stp*4,g=(w-24)/cats.length,lines=cats.map(c=>pd.wrap(c,g-3,6.5,0).slice(0,3)),B=Math.max(...lines.map(l=>l.length))*8+6,T=10,ph=h-T-B,L=24,bw=Math.min(13,g/3.6);
+const chart=(x,y0,w,h,cats,ser)=>{if(!cats.length)return;const vals=ser.flat().filter(v=>v!=null),mx=Math.max(...vals,1),stp=Math.max(1,Math.ceil(mx/4)),top=stp*4,g=(w-24)/cats.length,lines=cats.map(c=>pd.wrap(c,g-3,6.5,0).slice(0,3)),B=Math.max(...lines.map(l=>l.length))*8+6,T=10,ph=h-T-B,L=24,bw=Math.min(13,g/3.6);
 for(let i=0;i<=4;i++){const yy=y0+T+ph-ph*i/4;pd.line(x+L,yy,x+w,yy,[.9,.9,.9],.5);pd.text(x+L-4,yy+2.2,String(stp*i),6.5,0,GR,"r")}
 cats.forEach((c,ci)=>{const cx=x+L+g*ci+g/2,x0=cx-bw*1.5;ser.forEach((s,si)=>{const v=s[ci];if(v==null)return;const bh=ph*v/top,bx=x0+si*bw;pd.rect(bx,y0+T+ph-bh,bw,Math.max(bh,.4),SER[si]);pd.text(bx+bw/2,y0+T+ph-bh-2,String(v),6.2,1,NV,"c")});lines[ci].forEach((l,li)=>pd.text(cx,y0+T+ph+10+li*8,l,6.5,0,[.1,.1,.1],"c"))})};
 const lgH=(x,y0)=>{let xx=x;LGD.forEach(a=>{pd.rect(xx,y0,7,7,a[0]);pd.text(xx+11,y0+6,a[1],6.8,0,[.1,.1,.1]);pd.text(xx+11,y0+14,"("+a[2]+")",5.6,0,GR);xx+=Math.max(pd.tw(a[1],6.8,0),pd.tw("("+a[2]+")",5.6,0))+22})};
@@ -404,7 +404,14 @@ const X=[M,M+250,M+320,M+390,M+460],row=(v,b)=>{need(16);v.forEach((t,i)=>{let l
 need(90);pd.text(M,y+14,"Data Pengunjung (30 hari terakhir)",12,1,NV);y+=30;
 pd.text(M,y,"Total "+tot+" pengunjung: "+sum(cur,"jumlah_dewasa")+" dewasa, "+sum(cur,"jumlah_anak")+" anak.",9,0,NV);y+=13;
 pd.text(M,y,"30 hari sebelumnya: "+dp(tot,sum(win(59,30,0),"total_pengunjung")||null)+"  |  Periode sama tahun lalu: "+dp(tot,sum(win(29,0,1),"total_pengunjung")||null),8,0,GR);y+=8;
-if(cur.length){row(["Destinasi","Laporan","Dewasa","Anak","Total"],1);Object.entries(g).sort((a,b)=>b[1][3]-a[1][3]).forEach(([id,v])=>row([nmOf(id),...v],0))}
+{/* Histogram bulanan: tahun ini vs dua tahun sebelumnya */
+const Y0=new Date(now).getFullYear(),ys=[Y0,Y0-1,Y0-2],mo=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],
+hs=ys.map(yr=>mo.map((_,m)=>sum(all.filter(r=>r.tanggal.slice(0,7)==yr+"-"+String(m+1).padStart(2,"0")),"total_pengunjung")));
+need(215);y+=14;pd.text(M,y+4,"Pengunjung per Bulan, "+ys.join(" vs "),10,1,NV);
+let lx=M+CW-190;ys.forEach((yr,i)=>{pd.rect(lx,y-3,7,7,SER[i]);pd.text(lx+11,y+3,yr+" ("+hs[i].reduce((a,b)=>a+b,0)+")",6.8,0,[.1,.1,.1]);lx+=64});
+chart(M,y+10,CW,150,mo,hs);y+=174;
+pd.text(M,y,"Setiap kelompok batang menunjukkan jumlah pengunjung tersetujui pada bulan yang sama di "+ys.length+" tahun.",6.3,0,GR);y+=12}
+if(cur.length){need(48);row(["Destinasi","Laporan","Dewasa","Anak","Total"],1);Object.entries(g).sort((a,b)=>b[1][3]-a[1][3]).forEach(([id,v])=>row([nmOf(id),...v],0))}
 else{pd.text(M,y+12,"Belum ada data pengunjung yang disetujui pada periode ini.",8,0,GR);y+=20}}
 const n=pd.pages().length;for(let i=0;i<n;i++){pd.pg(i);pd.line(M,PH-36,W-M,PH-36,[.85,.85,.85]);pd.text(M,PH-24,"Laporan dibuat oleh website Disporapar Kalbar – "+rfd(now),7,0,GR);pd.text(W-M,PH-24,"Halaman "+(i+1)+" / "+n,7,0,GR,"r")}
 const ttl="Laporan Dashboard "+rfd(now,{month:"long",year:"numeric"}),bin=pd.out(ttl),nm="Laporan-Dashboard-Disporapar-"+new Date(now).toISOString().slice(0,10)+".pdf";
