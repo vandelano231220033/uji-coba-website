@@ -315,3 +315,4 @@ input:user-invalid,textarea:user-invalid{border-color:#c0264b!important;box-shad
 .vtb th,.vtb td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left}
 .vtb.more{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .verr{color:#e5675f;font-weight:600}
+.vfm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;max-width:none;margin:0 0 22px}.vfm input,.vfm select{width:100%;min-width:0}

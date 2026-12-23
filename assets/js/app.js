@@ -187,7 +187,11 @@ const bmk=id=>{const u=cu();return!!(u&&u.bm.includes(id))};
 function setBk(b,st){b.dataset.s=st;b.setAttribute("aria-pressed",st=="on"||st=="check");b.setAttribute("aria-label",T(st=="on"||st=="check"?"Hapus bookmark":"Simpan ke bookmark"));b.querySelector(".ic").className="ic "+({off:"i-bmadd",check:"i-bmchk",on:"i-bmfill",minus:"i-bmmin"})[st]}
 function bkt(id){const u=cu();if(!u)return nlm();const b=document.getElementById("bk");if(!b||b.dataset.busy)return;b.dataset.busy=1;const on=u.bm.includes(id);u.bm=on?u.bm.filter(x=>x!=id):[...u.bm,id];sud();setBk(b,on?"minus":"check");setTimeout(()=>{setBk(b,on?"off":"on");delete b.dataset.busy},on?800:1200)}
 function ubk(id){const u=cu();if(!u)return;u.bm=u.bm.filter(x=>x!=id);sud();KS=1;route()}
-V.bookmark=()=>{const u=cu();if(!u)return needLogin();const L=u.bm.map(id=>D.find(x=>x[0]==id)).filter(Boolean),bn=Math.max(1,Math.ceil(L.length/PS));ST.p=Math.min(ST.p,bn);const LP=L.slice((ST.p-1)*PS,ST.p*PS);return `<div class="wrap sec"><h2 style="text-align:center"><i class="ic i-bmfill" style="color:#DF2573"></i> Bookmark</h2>${L.length?`<div class="grid">${LP.map(d=>`<div class="bcw">${card(d)}<button class="bkx" type="button" aria-label="Hapus bookmark" onclick="ubk('${esc(d[0])}')"><i class="ic i-bmmin"></i></button></div>`).join("")}</div>${bn>1?`<div class="pg">${pn(bn,ST.p).map(x=>x=="…"?`<span class="dd">…</span>`:`<span class="${x==ST.p?"on":""}" role="button" tabindex="0" onclick="bpp(${x})">${x}</span>`).join("")}</div>`:""}`:`<p class="empty">Belum ada bookmark. Buka sebuah destinasi lalu tekan ikon bookmark.</p>`}</div>`};
+function bkl(){const u=cu(),L=u.bm.map(id=>D.find(x=>x[0]==id)).filter(Boolean).filter(d=>{const q=(ST.q||"").toLowerCase();return(d[1].toLowerCase().includes(q)||d[2].toLowerCase().includes(q))&&(!ST.c||d[3]==ST.c)&&(!ST.r||d[2]==ST.r)}),bn=Math.max(1,Math.ceil(L.length/PS));ST.p=Math.min(ST.p,bn);const LP=L.slice((ST.p-1)*PS,ST.p*PS);
+return L.length?`<div class="grid">${LP.map(d=>`<div class="bcw">${card(d)}<button class="bkx" type="button" aria-label="Hapus bookmark" onclick="ubk('${esc(d[0])}')"><i class="ic i-bmmin"></i></button></div>`).join("")}</div>${bn>1?`<div class="pg">${pn(bn,ST.p).map(x=>x=="…"?`<span class="dd">…</span>`:`<span class="${x==ST.p?"on":""}" role="button" tabindex="0" onclick="bpp(${x})">${x}</span>`).join("")}</div>`:""}`:`<p class="empty">Tidak ada bookmark yang cocok.</p>`}
+V.bookmark=()=>{const u=cu();if(!u)return needLogin();const A0=u.bm.map(id=>D.find(x=>x[0]==id)).filter(Boolean),op=(l,k)=>[...new Set(A0.map(d=>d[k]))].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+return `<div class="wrap sec"><h2 style="text-align:center"><i class="ic i-bmfill" style="color:#DF2573"></i> Bookmark</h2>${A0.length?`<div class="bar"><input id="bq" placeholder="Telusuri" aria-label="Cari bookmark"><select id="bc"><option value="">Semua kategori</option>${op(0,3)}</select><select id="br"><option value="">Semua wilayah</option>${op(0,2)}</select></div><div id="bkl">${bkl()}</div>`:`<p class="empty">Belum ada bookmark. Buka sebuah destinasi lalu tekan ikon bookmark.</p>`}</div>`};
+function ibk(){const q=vg("bq");if(!q)return;const c=vg("bc"),r=vg("br");q.value=ST.q;c.value=ST.c;r.value=ST.r;const rd=()=>{const el=vg("bkl");el.innerHTML=bkl();tl(el);LT.push(ci(el))};q.oninput=()=>{ST.q=q.value;ST.p=1;rd()};c.onchange=()=>{ST.c=c.value;ST.p=1;rd()};r.onchange=()=>{ST.r=r.value;ST.p=1;rd()}}
 // price
 const avg=d=>{const q=d[14]||{},a=q.a,b=q.b;if(a==null&&b==null)return null;return a==null?b:b==null?a:(a+b)/2};
 const pxb=d=>{const q=d[14]||{};if(q.a==null&&q.b==null)return"";const t=q.a!=null&&q.b!=null&&q.a!=q.b?rp(q.a)+" – "+rp(q.b):rp(q.a!=null?q.a:q.b);return `<div class="box" style="margin-top:14px"><h3 style="text-align:center">Perkiraan Biaya</h3><p style="text-align:center;margin:0"><b>${(q.a||0)==0&&(q.b||0)==0?T("Gratis"):t}</b></p></div>`};
@@ -368,9 +372,9 @@ y=134;[["Periode",rfd(from)+" – "+rfd(now)],["Cakupan",isM()?"Seluruh wilayah 
 const dl=(a,b)=>pv?(a-b>0?"+":"")+(a-b)+" dari laporan sebelumnya":"";const cards=[["Destinasi",d.nd,pv&&dl(d.nd,pv.nd)],["Event",d.ne,pv&&dl(d.ne,pv.ne)],["Event mendatang",d.nu,pv&&dl(d.nu,pv.nu)],["Total kunjungan halaman destinasi",d.vt,pv&&dl(d.vt,pv.vt)],...(d.us!=null?[["Pengguna terdaftar",d.us,pv&&pv.us!=null?dl(d.us,pv.us):""]]:[])],cw=(CW-24)/3;
 cards.forEach((c,i)=>{const cx=M+(i%3)*(cw+12),cy=y+Math.floor(i/3)*68;pd.rect(cx,cy,cw,58,[.97,.96,.92]);pd.rect(cx,cy,3,58,GD);pd.text(cx+11,cy+17,c[0],7.5,0,GR);pd.text(cx+11,cy+39,String(c[1]),19,1,NV);if(c[2])pd.text(cx+11,cy+52,c[2],6.5,0,TL)});y+=Math.ceil(cards.length/3)*68+8;
 // chart + legenda
-const chart=(x,y0,w,h,cats,ser)=>{if(!cats.length)return;const vals=ser.flat().filter(v=>v!=null),mx=Math.max(...vals,1),stp=Math.max(1,Math.ceil(mx/4)),top=stp*4,g=(w-24)/cats.length,lines=cats.map(c=>pd.wrap(c,g-3,6.5,0).slice(0,3)),B=Math.max(...lines.map(l=>l.length))*8+6,T=10,ph=h-T-B,L=24,bw=Math.min(13,g/3.6);
+const chart=(x,y0,w,h,cats,ser,nl)=>{if(!cats.length)return;const vals=ser.flat().filter(v=>v!=null),mx=Math.max(...vals,1),stp=nl?(v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e})(mx/4):Math.max(1,Math.ceil(mx/4)),top=stp*4,g=(w-24)/cats.length,lines=cats.map(c=>pd.wrap(c,g-3,6.5,0).slice(0,3)),B=Math.max(...lines.map(l=>l.length))*8+6,T=10,ph=h-T-B,L=24,bw=Math.min(13,g/3.6);
 for(let i=0;i<=4;i++){const yy=y0+T+ph-ph*i/4;pd.line(x+L,yy,x+w,yy,[.9,.9,.9],.5);pd.text(x+L-4,yy+2.2,String(stp*i),6.5,0,GR,"r")}
-cats.forEach((c,ci)=>{const cx=x+L+g*ci+g/2,x0=cx-bw*1.5;ser.forEach((s,si)=>{const v=s[ci];if(v==null)return;const bh=ph*v/top,bx=x0+si*bw;pd.rect(bx,y0+T+ph-bh,bw,Math.max(bh,.4),SER[si]);pd.text(bx+bw/2,y0+T+ph-bh-2,String(v),6.2,1,NV,"c")});lines[ci].forEach((l,li)=>pd.text(cx,y0+T+ph+10+li*8,l,6.5,0,[.1,.1,.1],"c"))})};
+cats.forEach((c,ci)=>{const cx=x+L+g*ci+g/2,x0=cx-bw*1.5;ser.forEach((s,si)=>{const v=s[ci];if(v==null)return;const bh=ph*v/top,bx=x0+si*bw;pd.rect(bx,y0+T+ph-bh,bw,Math.max(bh,.4),SER[si]);nl||pd.text(bx+bw/2,y0+T+ph-bh-2,String(v),6.2,1,NV,"c")});lines[ci].forEach((l,li)=>pd.text(cx,y0+T+ph+10+li*8,l,6.5,0,[.1,.1,.1],"c"))})};
 const lgH=(x,y0)=>{let xx=x;LGD.forEach(a=>{pd.rect(xx,y0,7,7,a[0]);pd.text(xx+11,y0+6,a[1],6.8,0,[.1,.1,.1]);pd.text(xx+11,y0+14,"("+a[2]+")",5.6,0,GR);xx+=Math.max(pd.tw(a[1],6.8,0),pd.tw("("+a[2]+")",5.6,0))+22})};
 const lgV=(x,y0)=>{pd.rrect(x,y0,76,80,6,null,[.85,.85,.85],.7);LGD.forEach((a,i)=>{const yy=y0+10+i*24;pd.rect(x+7,yy,7,7,a[0]);pd.text(x+18,yy+6,a[1],6.5,0,[.1,.1,.1]);pd.wrap("("+a[2]+")",54,5.4,0).forEach((l,li)=>pd.text(x+18,yy+13+li*6.5,l,5.4,0,GR))})};
 // kotak perbandingan
@@ -395,24 +399,42 @@ const ctK=Object.keys(d.ctm).sort((a,b)=>d.ctm[b]-d.ctm[a]);sec("Destinasi per K
 let rgK=Object.keys(d.rgm).sort((a,b)=>d.rgm[b]-d.rgm[a]),oth=rgK.slice(5);rgK=rgK.slice(0,5);const rv=(m,ks)=>m?ks.reduce((a,c)=>a+(m[c]||0),0):null,rgR=rgK.map(c=>[c,d.rgm[c]]);if(oth.length)rgR.push(["Lainnya",rv(d.rgm,oth)]);
 const rgS=[0,1,2].map(i=>{const m=i==0?d.rgm:((i==1?sM:sY)||{}).rg;return rgR.map(r=>r[0]=="Lainnya"?rv(m,oth):m?(m[r[0]]||0):null)});sec("Destinasi per Wilayah",rgR,null,"Perbandingan per Wilayah",rgR.map(r=>r[0]),rgS);
 const wR=[["Harga tercantum",d.wp],["Belum tercantum",d.np]].filter(x=>x[1]);sec("Kelengkapan Harga",wR,null,"Perbandingan Kelengkapan Harga",["Harga tercantum","Belum tercantum"],[0,1,2].map(i=>{const s2=i==0?cs:i==1?sM:sY;return s2?[s2.wp,s2.np]:[null,null]}));
-{/* Data pengunjung tersetujui: 30 hari terakhir vs 30 hari sebelumnya dan periode sama tahun lalu */
-const iso=t=>{const x=new Date(t);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},
-all=vget("vsd").filter(vmine),win=(a,b,yr)=>{const f=o=>{const x=new Date(now);x.setFullYear(x.getFullYear()-yr);x.setDate(x.getDate()-o);return iso(x)};return all.filter(r=>r.tanggal>=f(a)&&r.tanggal<=f(b))},
-sum=(L,k)=>L.reduce((t,r)=>t+ +r[k],0),cur=win(29,0,0),tot=sum(cur,"total_pengunjung"),g={};
-cur.forEach(r=>{const x=g[r.id_destinasi]||(g[r.id_destinasi]=[0,0,0,0]);x[0]++;x[1]+=+r.jumlah_dewasa;x[2]+=+r.jumlah_anak;x[3]+=+r.total_pengunjung});
-const X=[M,M+250,M+320,M+390,M+460],row=(v,b)=>{need(16);v.forEach((t,i)=>{let l=String(t);if(!i)while(pd.tw(l,8,b)>235)l=l.slice(0,-2);pd.text(X[i],y+11,l,8,b,NV)});pd.line(M,y+16,W-M,y+16,[.9,.9,.9],.5);y+=16};
-need(90);pd.text(M,y+14,"Data Pengunjung (30 hari terakhir)",12,1,NV);y+=30;
-pd.text(M,y,"Total "+tot+" pengunjung: "+sum(cur,"jumlah_dewasa")+" dewasa, "+sum(cur,"jumlah_anak")+" anak.",9,0,NV);y+=13;
-pd.text(M,y,"30 hari sebelumnya: "+dp(tot,sum(win(59,30,0),"total_pengunjung")||null)+"  |  Periode sama tahun lalu: "+dp(tot,sum(win(29,0,1),"total_pengunjung")||null),8,0,GR);y+=8;
-{/* Histogram bulanan: tahun ini vs dua tahun sebelumnya */
-const Y0=new Date(now).getFullYear(),ys=[Y0,Y0-1,Y0-2],mo=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],
-hs=ys.map(yr=>mo.map((_,m)=>sum(all.filter(r=>r.tanggal.slice(0,7)==yr+"-"+String(m+1).padStart(2,"0")),"total_pengunjung")));
-need(215);y+=14;pd.text(M,y+4,"Pengunjung per Bulan, "+ys.join(" vs "),10,1,NV);
-let lx=M+CW-190;ys.forEach((yr,i)=>{pd.rect(lx,y-3,7,7,SER[i]);pd.text(lx+11,y+3,yr+" ("+hs[i].reduce((a,b)=>a+b,0)+")",6.8,0,[.1,.1,.1]);lx+=64});
-chart(M,y+10,CW,150,mo,hs);y+=174;
-pd.text(M,y,"Setiap kelompok batang menunjukkan jumlah pengunjung tersetujui pada bulan yang sama di "+ys.length+" tahun.",6.3,0,GR);y+=12}
-if(cur.length){need(48);row(["Destinasi","Laporan","Dewasa","Anak","Total"],1);Object.entries(g).sort((a,b)=>b[1][3]-a[1][3]).forEach(([id,v])=>row([nmOf(id),...v],0))}
-else{pd.text(M,y+12,"Belum ada data pengunjung yang disetujui pada periode ini.",8,0,GR);y+=20}}
+{/* Data pengunjung: tabel ala BRS BPS + histogram ringkas */
+const nd=new Date(now),Y0=nd.getFullYear(),M0=nd.getMonth(),ys=[Y0,Y0-1,Y0-2],PM=M0?M0-1:11,PY=M0?Y0:Y0-1,
+mo=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],
+mf=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],
+all=vget("vsd").filter(vmine),
+ds=(id,yr,a,b)=>all.filter(r=>(!id||r.id_destinasi==id)&&+r.tanggal.slice(0,4)==yr&&+r.tanggal.slice(5,7)-1>=a&&+r.tanggal.slice(5,7)-1<=b).reduce((t,r)=>t+ +r.total_pengunjung,0),
+fm=n=>n==null?"–":String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."),
+pc=(a,b)=>b?((a-b)/b*100).toFixed(2).replace(".",","):"–",
+hs=ys.map(yr=>mo.map((_,m)=>ds(0,yr,m,m)));
+const tt=(s)=>{need(22);pd.text(M,y+12,s,9.5,1,NV);y+=20};
+const tbl=(ws,hd,rows,tot)=>{const xs=ws.map((_,i)=>M+ws.slice(0,i).reduce((a,b)=>a+b,0)),hl=hd.map((t,i)=>pd.wrap(t,ws[i]-6,6.4,1)),hh=Math.max(...hl.map(l=>l.length))*8+8;
+const hdr=()=>{pd.rect(M,y,CW,hh,SER[0]);hl.forEach((l,i)=>l.forEach((t,k)=>pd.text(i?xs[i]+ws[i]/2:xs[i]+5,y+(hh-(l.length-1)*8)/2+2.4+k*8,t,6.4,1,NV,i?"c":"l")));y+=hh};
+need(hh+32);hdr();
+rows.forEach((r,ri)=>{const last=tot&&ri==rows.length-1;if(y+15>PH-52){pd.page();y=40;hdr()}
+pd.rect(M,y,CW,15,last?[1,.87,.68]:ri%2?[1,.97,.92]:[1,.92,.82]);
+r.forEach((t,i)=>{let s=String(t);if(!i)while(s.length>3&&pd.tw(s,7,last)>ws[0]-8)s=s.slice(0,-2);pd.text(i?xs[i]+ws[i]-6:xs[i]+5,y+10.2,s,7,last,NV,i?"r":"l")});y+=15});y+=4;
+pd.text(M,y+7,"Catatan: hanya data pengunjung yang sudah disetujui admin.",6.3,0,GR);y+=16};
+pd.page();y=40;pd.text(M,y+14,"Data Pengunjung Destinasi",12,1,NV);y+=26;
+const cm=ds(0,Y0,M0,M0),cl=ds(0,Y0-1,M0,M0),tx="Pada "+mf[M0]+" "+Y0+" tercatat "+fm(cm)+" pengunjung destinasi. "+(cl?"Jumlah ini "+(cm>=cl?"naik":"turun")+" "+pc(Math.abs(cm),cl).replace("-","")+" persen dibandingkan "+mf[M0]+" "+(Y0-1)+" (y-on-y).":"Belum ada data pembanding untuk "+mf[M0]+" "+(Y0-1)+".");
+pd.wrap(tx,CW,8.5,0).forEach(l=>{pd.text(M,y+8,l,8.5,0,NV);y+=12});y+=14;
+need(165);pd.text(M,y+4,"Gambar 1  Pengunjung per Bulan, "+ys.join(", "),9.5,1,NV);
+let lx=M+CW-150;ys.forEach((yr,i)=>{pd.rect(lx,y-2,6,6,SER[i]);pd.text(lx+9,y+4,String(yr),6.8,0,[.1,.1,.1]);lx+=50});
+chart(M,y+12,CW,105,mo,hs,1);y+=132;
+tt("Tabel 1  Jumlah Pengunjung Destinasi per Bulan, "+ys.join(", "));
+tbl([111,70,70,70,105,105],["Bulan",...ys,ys[0]+" thd "+ys[1]+" (%)",ys[1]+" thd "+ys[2]+" (%)"],
+[...mo.map((_,m)=>{const a=m>M0?null:hs[0][m];return[mf[m],fm(a),fm(hs[1][m]),fm(hs[2][m]),a==null?"–":pc(a,hs[1][m]),pc(hs[1][m],hs[2][m])]}),
+(()=>{const t=ys.map(yr=>ds(0,yr,0,M0));return["Jan–"+mo[M0],...t.map(fm),pc(t[0],t[1]),pc(t[1],t[2])]})()],1);
+y+=6;tt("Tabel 2  Jumlah Pengunjung Menurut Destinasi, "+mf[M0]+" "+Y0);
+const ids=[...new Set(all.filter(r=>+r.tanggal.slice(0,4)>=Y0-1).map(r=>r.id_destinasi))],mm=mo[M0],
+rw=ids.map(id=>({id,v:[ds(id,Y0-1,M0,M0),ds(id,PY,PM,PM),ds(id,Y0,M0,M0),ds(id,Y0-1,0,M0),ds(id,Y0,0,M0)]})).sort((a,b)=>b.v[2]-a.v[2]||b.v[4]-a.v[4]),
+tv=[0,1,2,3,4].map(i=>rw.reduce((t,r)=>t+r.v[i],0));
+if(rw.length){const pr=v=>tv[2]?(v/tv[2]*100).toFixed(2).replace(".",","):"–";
+tbl([117,46,46,46,46,46,46,46,46,46],["Destinasi",mm+" "+(Y0-1),mo[PM]+" "+PY,mm+" "+Y0,"Jan–"+mm+" "+(Y0-1),"Jan–"+mm+" "+Y0,mm+" "+Y0+" thd "+mm+" "+(Y0-1)+" (%)",mm+" "+Y0+" thd "+mo[PM]+" "+PY+" (%)","Jan–"+mm+" "+Y0+" thd "+(Y0-1)+" (%)","Peran "+mm+" "+Y0+" (%)"],
+[...rw.map(r=>[nmOf(r.id),...r.v.map(fm),pc(r.v[2],r.v[0]),pc(r.v[2],r.v[1]),pc(r.v[4],r.v[3]),pr(r.v[2])]),
+["Jumlah",...tv.map(fm),pc(tv[2],tv[0]),pc(tv[2],tv[1]),pc(tv[4],tv[3]),tv[2]?"100,00":"–"]],1)}
+else{pd.text(M,y+10,"Belum ada data pengunjung yang disetujui.",8,0,GR);y+=20}}
 const n=pd.pages().length;for(let i=0;i<n;i++){pd.pg(i);pd.line(M,PH-36,W-M,PH-36,[.85,.85,.85]);pd.text(M,PH-24,"Laporan dibuat oleh website Disporapar Kalbar – "+rfd(now),7,0,GR);pd.text(W-M,PH-24,"Halaman "+(i+1)+" / "+n,7,0,GR,"r")}
 const ttl="Laporan Dashboard "+rfd(now,{month:"long",year:"numeric"}),bin=pd.out(ttl),nm="Laporan-Dashboard-Disporapar-"+new Date(now).toISOString().slice(0,10)+".pdf";
 const ar=lsg("rpa_"+AU,[]);ar.unshift({t:now,f:from,a:auto?1:0,n:nm,b:btoa(bin)});ar.splice(12);lss("rpa_"+AU,ar);
@@ -499,7 +521,7 @@ function rt(){const ks=KS;if(!ks)ldShow();else LT=[];let h=curRoute(),a=document
 a.innerHTML=h.startsWith("d-")?det(h.slice(2)):h.startsWith("w-")?rg(h.slice(2)):h.startsWith("k-")?V.jelajahi():h=="admin-tambah"||h.startsWith("admin-edit-")?afm(h):h.startsWith("e-")?evd(h.slice(2)):h=="admin-event-tambah"||h.startsWith("admin-event-edit-")?evf(h):h=="admin-akun-tambah"||h.startsWith("admin-akun-edit-")?akf(h):(V[h]||V.beranda)();
 nv();dec(a);
 {const act=h.startsWith("w-")?"wilayah":h.startsWith("admin")?"admin":h.startsWith("k-")?"jelajahi":h;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.r==act))}
-document.getElementById("nv").classList.remove("open");if(!KS)scrollTo(0,0);KS=0;if(h=="kontak")initCm();if(h=="beranda")LT.push(initCar());if(h=="wilayah")LT.push(iw());if(h=="tentang")LT.push(it());if(h=="bookmark"&&cu())LT.push(ci(a));if(h=="rencana"&&cu())LT.push(ITI.init());if(h=="login")lbl();if(h=="admin-destinasi")ial();if(h=="admin-event")iel();if(h=="admin-pengunjung"&&A)ipg();if(h=="admin-akun")iak();if(h=="admin-pesan")ipm();if(h=="admin-akun-tambah"||h.startsWith("admin-akun-edit-"))initAk(h);if(h=="admin-event-tambah"||h.startsWith("admin-event-edit-"))initEf(h);if(h=="beranda")ical();if(h.startsWith("e-"))LT.push(iev(h.slice(2)));if(h.startsWith("d-")&&!ks&&!A)vst(h.slice(2));if(h=="admin-tambah"||h.startsWith("admin-edit-"))initAf(h);if(h.startsWith("d-")){const dd=D.find(x=>x[0]==h.slice(2));if(dd)LT.push(initDet(dd))}
+document.getElementById("nv").classList.remove("open");if(!KS)scrollTo(0,0);KS=0;if(h=="kontak")initCm();if(h=="beranda")LT.push(initCar());if(h=="wilayah")LT.push(iw());if(h=="tentang")LT.push(it());if(h=="bookmark"&&cu()){LT.push(ci(a));ibk()}if(h=="rencana"&&cu())LT.push(ITI.init());if(h=="login")lbl();if(h=="admin-destinasi")ial();if(h=="admin-event")iel();if(h=="admin-pengunjung"&&A)ipg();if(h=="admin-akun")iak();if(h=="admin-pesan")ipm();if(h=="admin-akun-tambah"||h.startsWith("admin-akun-edit-"))initAk(h);if(h=="admin-event-tambah"||h.startsWith("admin-event-edit-"))initEf(h);if(h=="beranda")ical();if(h.startsWith("e-"))LT.push(iev(h.slice(2)));if(h.startsWith("d-")&&!ks&&!A)vst(h.slice(2));if(h=="admin-tambah"||h.startsWith("admin-edit-"))initAf(h);if(h.startsWith("d-")){const dd=D.find(x=>x[0]==h.slice(2));if(dd)LT.push(initDet(dd))}
 const q=document.getElementById("q");if(q){const f=document.getElementById("fl");q.value=ST.q;f.value=ST.c;q.oninput=()=>{ST.q=q.value;ST.p=1;rl()};f.onchange=()=>{ST.c=f.value;ST.p=1;rl()};const k=document.getElementById("kc");if(k){k.value=ST.kc;k.onchange=()=>{ST.kc=k.value;ST.p=1;rl()}}rl()}
 document.querySelectorAll(".tog button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tog button").forEach(x=>x.classList.remove("on"));b.classList.add("on");R=b.dataset.v||"Pengguna";lbl()});tl(document.body);if(!ks)ldDone()}
 document.getElementById("mb").onclick=()=>document.getElementById("nv").classList.toggle("open");
@@ -561,18 +583,31 @@ try{localStorage.setItem("vform",t)}catch(e){}o.value=t.replace("IDDEST",encodeU
 /* Daftar panjang memudar di bawah; hilang saat sudah sampai akhir */
 function vfade(e){e.classList.toggle("more",e.scrollHeight-e.scrollTop-e.clientHeight>2)}
 function vbad(){vput("vsq",vget("vsq").filter(r=>!(vmine(r)&&vcheck(r).length)));vdraw()}
+let VE=null;
+const vg=i=>document.getElementById(i);
+function vform(r){const e=r||{};vg("vft").value=e.tanggal||"";vg("vfi").value=e.id_destinasi||(vg("vfi").options[0]||{}).value||"";vg("vfd").value=e.jumlah_dewasa||"";vg("vfa").value=e.jumlah_anak||"";vg("vff").value=e.foto_rekap_tiket||"";vg("vfs").textContent=VE?"Simpan perubahan":"Simpan data";vg("vfc").hidden=!VE}
+function vsave(){const r={tanggal:vg("vft").value.trim(),id_destinasi:vg("vfi").value,jumlah_dewasa:vg("vfd").value.trim(),jumlah_anak:vg("vfa").value.trim(),foto_rekap_tiket:vg("vff").value.trim()};
+r.total_pengunjung=/^\d+$/.test(r.jumlah_dewasa)&&/^\d+$/.test(r.jumlah_anak)?String(+r.jumlah_dewasa+ +r.jumlah_anak):"";
+const e=vcheck(r);if(e.length)return toast(e.join(", "));
+const ok=vget("vsd").filter(x=>!vsame(x,r)&&!(VE&&vsame(x,VE)));ok.push({...r,sumber:"Manual",oleh:AU});
+if(vput("vsd",ok)){VE=null;vform();vdraw();toast("Data disimpan.")}}
+function vedit(i){const r=vget("vsd")[i];if(!r||!vmine(r))return;VE=r;vform(r);vg("vft").scrollIntoView({behavior:"smooth",block:"center"})}
+function vcancel(){VE=null;vform()}
+function vdel(i){const r=vget("vsd")[i];if(!r||!vmine(r))return;mdl(`<h3>Hapus data pengunjung?</h3><p>${esc((vdest(r.id_destinasi)||[0,r.id_destinasi])[1])}, ${esc(r.tanggal)}: ${esc(r.total_pengunjung)} pengunjung.</p><div class="mb"><button class="btn" type="button" id="mc">Batal</button><button class="btn x" type="button" id="my">Ya, hapus</button></div>`,()=>{vput("vsd",vget("vsd").filter(x=>x!==undefined).filter((x,n)=>n!=i));vdraw()})}
+function vclr(){mdl(`<h3>Hapus semua data pengunjung?</h3><p>Semua data tersetujui dan antrean di wilayah Anda akan dihapus. Tindakan ini tidak dapat dibatalkan.</p><div class="mb"><button class="btn" type="button" id="mc">Batal</button><button class="btn x" type="button" id="my">Ya, hapus semua</button></div>`,()=>{vput("vsd",vget("vsd").filter(r=>!vmine(r)));vput("vsq",vget("vsq").filter(r=>!vmine(r)));vdraw()})}
 function vdraw(){const nm=r=>esc((vdest(r.id_destinasi)||[0,r.id_destinasi])[1]),foto=r=>/^https?:\/\//.test(r.foto_rekap_tiket)?`<a href="${esc(r.foto_rekap_tiket)}" target="_blank" rel="noopener">Lihat</a>`:"-";
 const tb=(rows,last)=>rows.length?`<div class="vtb" onscroll="vfade(this)"><table><tr><th>Tanggal</th><th>Destinasi</th><th>Dewasa</th><th>Anak</th><th>Total</th><th>Foto</th><th>${last[0]}</th></tr>${rows.map(([r,i])=>`<tr><td>${esc(r.tanggal)}</td><td>${nm(r)}</td><td>${esc(r.jumlah_dewasa)}</td><td>${esc(r.jumlah_anak)}</td><td>${esc(r.total_pengunjung)}</td><td>${foto(r)}</td><td>${last[1](r,i)}</td></tr>`).join("")}</table></div>`:`<p class="empty">Belum ada data.</p>`;
 document.getElementById("vq").innerHTML=tb(vget("vsq").map((r,i)=>[r,i]).filter(x=>vmine(x[0])),["Aksi",(r,i)=>{const e=vcheck(r);return(e.length?`<small class="verr">${e.join(", ")}</small> `:`<button class="btn c" onclick="vact(${i},1)">Approve</button> `)+`<button class="btn x" onclick="vact(${i},0)">Tolak</button>`}]);
-const ok=vget("vsd").filter(vmine).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
-document.getElementById("vsum").textContent=ok.reduce((s,r)=>s+ +r.total_pengunjung,0).toLocaleString("id-ID");
-document.getElementById("vd").innerHTML=tb(ok.map(r=>[r]),["Sumber",r=>esc(r.sumber)]);document.querySelectorAll(".vtb").forEach(vfade)}
+const ok=vget("vsd").map((r,i)=>[r,i]).filter(x=>vmine(x[0])).sort((a,b)=>b[0].tanggal.localeCompare(a[0].tanggal));
+document.getElementById("vsum").textContent=ok.reduce((s,x)=>s+ +x[0].total_pengunjung,0).toLocaleString("id-ID");
+document.getElementById("vd").innerHTML=tb(ok,["Sumber / Aksi",(r,i)=>`<small>${esc(r.sumber||"")}</small> <button class="btn" onclick="vedit(${i})">Edit</button> <button class="btn x" onclick="vdel(${i})">Hapus</button>`]);document.querySelectorAll(".vtb").forEach(vfade)}
 V["admin-pengunjung"]=()=>!A?needAdmin():`<div class="wrap sec">${admt("admin-pengunjung")}<h2>Pendataan Pengunjung</h2>
 <div class="vg"><div class="box"><h3>Import CSV / Excel</h3><input type="file" accept=".csv,.xlsx,.xls" onchange="vfile(this.files[0]);this.value=''"><button class="btn" onclick="vtpl()">Unduh template</button></div>
 <div class="box"><h3>Sinkronisasi Google Sheets</h3><input id="vurl" placeholder="Link CSV yang dipublikasikan"><button class="btn c" onclick="vsync()">Tarik data</button></div>
 <div class="box"><h3>Tempel pesan WA</h3><textarea id="vwat" rows="3" placeholder="LAPOR#id#2026-12-21#30#12"></textarea><button class="btn c" onclick="vadd(vwa(document.getElementById('vwat').value),'WA')">Masukkan ke antrean</button></div>
 <div class="box"><h3>Link form per destinasi</h3><input id="vform" placeholder="Link isian otomatis berisi IDDEST"><select id="vid">${D.filter(canD).map(d=>`<option value="${esc(d[0])}">${esc(d[1])} (${esc(d[0])})</option>`).join("")}</select><button class="btn" onclick="vlink()">Buat dan salin link</button><input id="vout" readonly aria-label="Link hasil"></div></div>
+<h3>Input / edit manual</h3><div class="box vfm"><input id="vft" type="date" max="${new Date().toISOString().slice(0,10)}" aria-label="Tanggal"><select id="vfi" aria-label="Destinasi">${D.filter(canD).map(d=>`<option value="${esc(d[0])}">${esc(d[1])} (${esc(d[0])})</option>`).join("")}</select><input id="vfd" type="number" min="0" placeholder="Dewasa"><input id="vfa" type="number" min="0" placeholder="Anak"><input id="vff" placeholder="Link foto rekap tiket (opsional)"><div><button class="btn c" id="vfs" onclick="vsave()">Simpan data</button> <button class="btn" id="vfc" onclick="vcancel()" hidden>Batal edit</button></div></div>
 <h3>Antrean verifikasi</h3><button class="btn c" onclick="vact(-1,1)">Approve semua yang valid</button> <button class="btn x" onclick="vbad()">Tolak semua yang tidak valid</button><div id="vq"></div>
-<h3>Data tersetujui: <span id="vsum">0</span> pengunjung</h3><div id="vd"></div></div>`;
-function ipg(){for(const k of["vurl","vform"])try{document.getElementById(k).value=localStorage.getItem(k)||""}catch(e){}vdraw()}
+<h3>Data tersetujui: <span id="vsum">0</span> pengunjung</h3><div id="vd"></div><button class="btn x" onclick="vclr()">Hapus semua data pengunjung</button></div>`;
+function ipg(){for(const k of["vurl","vform"])try{document.getElementById(k).value=localStorage.getItem(k)||""}catch(e){}VE=null;vform();vdraw()}
 if(location.hash.length>1&&curRoute()=="beranda"&&U(location.hash.slice(1))!="index.html")location.replace(U(location.hash.slice(1)));else route();fvInit();setTimeout(rck,1500);
